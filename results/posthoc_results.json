@@ -1,0 +1,363 @@
+{
+ "seed": 20261224,
+ "folds": 5,
+ "bootstrap": 2000,
+ "null_draws": 400,
+ "note": "Post hoc. No preregistration covers these analyses, and the frozen scan is unchanged.",
+ "inputs": {
+  "expression_target_genes_subset.parquet": {
+   "bytes": 3452967
+  },
+  "gdsc_panel.parquet": {
+   "bytes": 5514450
+  },
+  "analysis_table.parquet": {
+   "bytes": 2603586
+  }
+ },
+ "reproduction": {
+  "pairs_rebuilt": 482,
+  "pairs_in_scan": 482,
+  "models_identical": 482,
+  "median_abs_difference_in_spearman": 0.0,
+  "max_abs_difference_in_spearman": 0.0,
+  "median_abs_difference_in_increment": 0.00228,
+  "pairs_with_increment_within_0.01": 447,
+  "correlation_of_increments": 0.9482,
+  "note": "Fold assignment is drawn afresh, so the increment is expected to agree closely rather than exactly. The marginal correlation does not depend on folds and should agree to rounding."
+ },
+ "focus_pairs": [
+  {
+   "drug": "Crizotinib",
+   "target_gene": "ALK",
+   "n_models": 264,
+   "growth_rate_missing": 75,
+   "marginal_spearman": 0.1221,
+   "marginal_p": 0.0474,
+   "within_lineage_spearman": -0.1599,
+   "increment": 0.1409,
+   "ci": [
+    0.0239,
+    0.2525
+   ],
+   "classification": "survives",
+   "frozen_increment": 0.1383,
+   "frozen_ci": [
+    0.0166,
+    0.2609
+   ],
+   "null_free_permutation": {
+    "draws": 400,
+    "masked_classifications": 0,
+    "mean_increment": -0.00538,
+    "draws_at_or_above_observed": 0
+   },
+   "null_within_lineage_permutation": {
+    "draws": 400,
+    "masked_classifications": 0,
+    "mean_increment": -0.00675,
+    "draws_at_or_above_observed": 0,
+    "empirical_p": 0.00249
+   },
+   "covariate_checks": {
+    "plus_growth_rate": 0.1407,
+    "plus_growth_and_other_targets": 0.1642,
+    "other_targets_used": [
+     "MET",
+     "ROS1"
+    ]
+   },
+   "jackknife": {
+    "lineages_dropped": 5,
+    "all_increments_positive": true,
+    "increment_min": 0.0117,
+    "increment_max": 0.1672,
+    "n_ci_lo_positive": 3,
+    "most_influential_lineage": "Lymphoid",
+    "drops": [
+     {
+      "dropped": "CNS/Brain",
+      "n_left": 245,
+      "increment": 0.1501,
+      "ci_lo": 0.0331
+     },
+     {
+      "dropped": "Lung",
+      "n_left": 219,
+      "increment": 0.1672,
+      "ci_lo": 0.0246
+     },
+     {
+      "dropped": "Lymphoid",
+      "n_left": 192,
+      "increment": 0.0117,
+      "ci_lo": -0.0463
+     },
+     {
+      "dropped": "Myeloid",
+      "n_left": 235,
+      "increment": 0.1329,
+      "ci_lo": 0.013
+     },
+     {
+      "dropped": "Peripheral Nervous System",
+      "n_left": 249,
+      "increment": 0.094,
+      "ci_lo": -0.009
+     }
+    ]
+   },
+   "combined_interval": {
+    "fold_assignments": 60,
+    "bootstrap_per_assignment": 500,
+    "median": 0.1286,
+    "ci": [
+     0.0077,
+     0.2498
+    ],
+    "share_of_draws_above_zero_margin": 0.973
+   }
+  },
+  {
+   "drug": "PF-00299804",
+   "target_gene": "ERBB2",
+   "n_models": 679,
+   "growth_rate_missing": 152,
+   "marginal_spearman": 0.0023,
+   "marginal_p": 0.952,
+   "within_lineage_spearman": -0.1712,
+   "increment": 0.0429,
+   "ci": [
+    0.0091,
+    0.0794
+   ],
+   "classification": "lineage_masked",
+   "frozen_increment": 0.048,
+   "frozen_ci": [
+    0.0107,
+    0.0827
+   ],
+   "null_free_permutation": {
+    "draws": 400,
+    "masked_classifications": 0,
+    "mean_increment": -0.00187,
+    "draws_at_or_above_observed": 0
+   },
+   "null_within_lineage_permutation": {
+    "draws": 400,
+    "masked_classifications": 0,
+    "mean_increment": -0.00206,
+    "draws_at_or_above_observed": 0,
+    "empirical_p": 0.00249
+   },
+   "covariate_checks": {
+    "plus_growth_rate": 0.0427,
+    "plus_growth_and_other_targets": 0.0414,
+    "other_targets_used": [
+     "EGFR",
+     "ERBB4"
+    ]
+   },
+   "jackknife": {
+    "lineages_dropped": 17,
+    "all_increments_positive": true,
+    "increment_min": 0.025,
+    "increment_max": 0.0485,
+    "n_ci_lo_positive": 13,
+    "most_influential_lineage": "Breast",
+    "drops": [
+     {
+      "dropped": "Bladder/Urinary Tract",
+      "n_left": 663,
+      "increment": 0.0419,
+      "ci_lo": 0.0039
+     },
+     {
+      "dropped": "Bone",
+      "n_left": 660,
+      "increment": 0.0419,
+      "ci_lo": 0.005
+     },
+     {
+      "dropped": "Bowel",
+      "n_left": 639,
+      "increment": 0.0466,
+      "ci_lo": 0.006
+     },
+     {
+      "dropped": "Breast",
+      "n_left": 634,
+      "increment": 0.025,
+      "ci_lo": -0.0084
+     },
+     {
+      "dropped": "CNS/Brain",
+      "n_left": 641,
+      "increment": 0.0391,
+      "ci_lo": 0.0024
+     },
+     {
+      "dropped": "Esophagus/Stomach",
+      "n_left": 632,
+      "increment": 0.0261,
+      "ci_lo": -0.0077
+     },
+     {
+      "dropped": "Head and Neck",
+      "n_left": 654,
+      "increment": 0.043,
+      "ci_lo": 0.0042
+     },
+     {
+      "dropped": "Kidney",
+      "n_left": 659,
+      "increment": 0.037,
+      "ci_lo": 0.0001
+     },
+     {
+      "dropped": "Liver",
+      "n_left": 664,
+      "increment": 0.0342,
+      "ci_lo": -0.0025
+     },
+     {
+      "dropped": "Lung",
+      "n_left": 552,
+      "increment": 0.0485,
+      "ci_lo": 0.0069
+     },
+     {
+      "dropped": "Lymphoid",
+      "n_left": 601,
+      "increment": 0.0401,
+      "ci_lo": 0.0004
+     },
+     {
+      "dropped": "Myeloid",
+      "n_left": 651,
+      "increment": 0.0359,
+      "ci_lo": -0.0014
+     },
+     {
+      "dropped": "Ovary/Fallopian Tube",
+      "n_left": 645,
+      "increment": 0.0453,
+      "ci_lo": 0.004
+     },
+     {
+      "dropped": "Pancreas",
+      "n_left": 652,
+      "increment": 0.0473,
+      "ci_lo": 0.0087
+     },
+     {
+      "dropped": "Peripheral Nervous System",
+      "n_left": 663,
+      "increment": 0.0388,
+      "ci_lo": 0.0005
+     },
+     {
+      "dropped": "Skin",
+      "n_left": 645,
+      "increment": 0.0459,
+      "ci_lo": 0.0089
+     },
+     {
+      "dropped": "Uterus",
+      "n_left": 663,
+      "increment": 0.0345,
+      "ci_lo": 0.0029
+     }
+    ]
+   },
+   "combined_interval": {
+    "fold_assignments": 60,
+    "bootstrap_per_assignment": 500,
+    "median": 0.0415,
+    "ci": [
+     0.0036,
+     0.0776
+    ],
+    "share_of_draws_above_zero_margin": 0.948
+   }
+  }
+ ],
+ "finer_encoding": {
+  "grouping": "Oncotree primary disease, with any group below 15 models folded back into its Oncotree lineage",
+  "pairs": 482,
+  "median_groups_lineage": 26,
+  "median_groups_fine": 51,
+  "survivors_under_lineage": 14,
+  "survivors_under_fine": 8,
+  "frozen_survivors_still_surviving_fine": 6,
+  "frozen_survivors_rebuilt": 15,
+  "median_increment_ratio_on_frozen_survivors": 0.556,
+  "classification_changes": [
+   {
+    "class_lineage": "inconclusive",
+    "class_fine": "inconclusive",
+    "n": 36
+   },
+   {
+    "class_lineage": "inconclusive",
+    "class_fine": "lineage_explained",
+    "n": 25
+   },
+   {
+    "class_lineage": "inconclusive",
+    "class_fine": "no_association",
+    "n": 1
+   },
+   {
+    "class_lineage": "lineage_explained",
+    "class_fine": "lineage_explained",
+    "n": 86
+   },
+   {
+    "class_lineage": "lineage_masked",
+    "class_fine": "lineage_masked",
+    "n": 1
+   },
+   {
+    "class_lineage": "lineage_masked",
+    "class_fine": "no_association",
+    "n": 1
+   },
+   {
+    "class_lineage": "lineage_masked",
+    "class_fine": "survives",
+    "n": 2
+   },
+   {
+    "class_lineage": "no_association",
+    "class_fine": "lineage_masked",
+    "n": 1
+   },
+   {
+    "class_lineage": "no_association",
+    "class_fine": "no_association",
+    "n": 314
+   },
+   {
+    "class_lineage": "no_association",
+    "class_fine": "survives",
+    "n": 1
+   },
+   {
+    "class_lineage": "survives",
+    "class_fine": "inconclusive",
+    "n": 8
+   },
+   {
+    "class_lineage": "survives",
+    "class_fine": "no_association",
+    "n": 1
+   },
+   {
+    "class_lineage": "survives",
+    "class_fine": "survives",
+    "n": 5
+   }
+  ]
+ }
+}

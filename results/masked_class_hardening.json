@@ -1,0 +1,742 @@
+{
+  "masked_cases": [
+    {
+      "drug": "Ponatinib",
+      "target_gene": "PDGFRA",
+      "platform": "GDSC1",
+      "n_models": 660,
+      "rho": -0.09246644212251556,
+      "p_raw": 0.01749694705331063,
+      "increment": 0.017003290195014564,
+      "ci": [
+        -0.0003088365066191522,
+        0.0355842965284779
+      ],
+      "within_pooled": -0.09234409482379899,
+      "robustness": {
+        "plus_growth_rate": 0.0182,
+        "plus_growth_and_other_targets": 0.0164
+      },
+      "null_A_masked_rate": 0.0,
+      "null_B_masked_rate": 0.0,
+      "null_B_mean_increment": -0.00147,
+      "empirical_p_vs_null_B": 0.0025,
+      "strata": {
+        "Kidney": {
+          "n": 20,
+          "spearman": -0.368,
+          "p": 0.11
+        },
+        "Myeloid": {
+          "n": 28,
+          "spearman": -0.33,
+          "p": 0.0863
+        },
+        "Bone": {
+          "n": 18,
+          "spearman": -0.329,
+          "p": 0.182
+        },
+        "CNS/Brain": {
+          "n": 38,
+          "spearman": -0.326,
+          "p": 0.046
+        },
+        "Uterus": {
+          "n": 16,
+          "spearman": -0.303,
+          "p": 0.254
+        },
+        "Breast": {
+          "n": 45,
+          "spearman": -0.257,
+          "p": 0.0878
+        },
+        "Esophagus/Stomach": {
+          "n": 43,
+          "spearman": -0.254,
+          "p": 0.1
+        },
+        "Ovary/Fallopian Tube": {
+          "n": 26,
+          "spearman": -0.24,
+          "p": 0.237
+        },
+        "Head and Neck": {
+          "n": 26,
+          "spearman": -0.238,
+          "p": 0.242
+        },
+        "Liver": {
+          "n": 15,
+          "spearman": -0.232,
+          "p": 0.405
+        },
+        "Pancreas": {
+          "n": 27,
+          "spearman": -0.188,
+          "p": 0.348
+        },
+        "Peripheral Nervous System": {
+          "n": 17,
+          "spearman": -0.15,
+          "p": 0.567
+        },
+        "Bowel": {
+          "n": 33,
+          "spearman": 0.045,
+          "p": 0.804
+        },
+        "Skin": {
+          "n": 37,
+          "spearman": 0.047,
+          "p": 0.784
+        },
+        "Lung": {
+          "n": 129,
+          "spearman": 0.056,
+          "p": 0.527
+        },
+        "Lymphoid": {
+          "n": 73,
+          "spearman": 0.168,
+          "p": 0.155
+        },
+        "Bladder/Urinary Tract": {
+          "n": 16,
+          "spearman": 0.438,
+          "p": 0.0895
+        }
+      }
+    },
+    {
+      "drug": "CP724714",
+      "target_gene": "ERBB2",
+      "platform": "GDSC1",
+      "n_models": 683,
+      "rho": 0.04409086502467596,
+      "p_raw": 0.24984270688171584,
+      "increment": 0.051275116847315116,
+      "ci": [
+        0.001999464770101463,
+        0.09271670306417333
+      ],
+      "within_pooled": -0.08732049860408225,
+      "robustness": {
+        "plus_growth_rate": 0.0519
+      },
+      "null_A_masked_rate": 0.0,
+      "null_B_masked_rate": 0.0,
+      "null_B_mean_increment": -0.00317,
+      "empirical_p_vs_null_B": 0.0025,
+      "strata": {
+        "Liver": {
+          "n": 15,
+          "spearman": -0.657,
+          "p": 0.00777
+        },
+        "Breast": {
+          "n": 45,
+          "spearman": -0.516,
+          "p": 0.000284
+        },
+        "Esophagus/Stomach": {
+          "n": 48,
+          "spearman": -0.26,
+          "p": 0.0747
+        },
+        "Bladder/Urinary Tract": {
+          "n": 16,
+          "spearman": -0.247,
+          "p": 0.356
+        },
+        "Skin": {
+          "n": 37,
+          "spearman": -0.244,
+          "p": 0.145
+        },
+        "Myeloid": {
+          "n": 28,
+          "spearman": -0.152,
+          "p": 0.44
+        },
+        "Pancreas": {
+          "n": 28,
+          "spearman": -0.1,
+          "p": 0.614
+        },
+        "Peripheral Nervous System": {
+          "n": 18,
+          "spearman": -0.09,
+          "p": 0.723
+        },
+        "Lymphoid": {
+          "n": 75,
+          "spearman": -0.072,
+          "p": 0.54
+        },
+        "Bowel": {
+          "n": 40,
+          "spearman": -0.058,
+          "p": 0.722
+        },
+        "Lung": {
+          "n": 129,
+          "spearman": 0.015,
+          "p": 0.87
+        },
+        "Head and Neck": {
+          "n": 25,
+          "spearman": 0.03,
+          "p": 0.887
+        },
+        "Bone": {
+          "n": 19,
+          "spearman": 0.046,
+          "p": 0.853
+        },
+        "CNS/Brain": {
+          "n": 38,
+          "spearman": 0.07,
+          "p": 0.678
+        },
+        "Ovary/Fallopian Tube": {
+          "n": 33,
+          "spearman": 0.145,
+          "p": 0.422
+        },
+        "Uterus": {
+          "n": 16,
+          "spearman": 0.182,
+          "p": 0.499
+        },
+        "Kidney": {
+          "n": 20,
+          "spearman": 0.304,
+          "p": 0.193
+        }
+      }
+    },
+    {
+      "drug": "Afatinib",
+      "target_gene": "ERBB2",
+      "platform": "GDSC2",
+      "n_models": 717,
+      "rho": 0.05998679938813856,
+      "p_raw": 0.10851564348525619,
+      "increment": 0.055713196550242206,
+      "ci": [
+        0.007338272479483793,
+        0.09883817328336711
+      ],
+      "within_pooled": -0.11663025103117504,
+      "robustness": {
+        "plus_growth_rate": 0.0563,
+        "plus_growth_and_other_targets": 0.0521
+      },
+      "null_A_masked_rate": 0.0,
+      "null_B_masked_rate": 0.0,
+      "null_B_mean_increment": -0.00251,
+      "empirical_p_vs_null_B": 0.0025,
+      "strata": {
+        "Breast": {
+          "n": 45,
+          "spearman": -0.461,
+          "p": 0.00145
+        },
+        "Bladder/Urinary Tract": {
+          "n": 16,
+          "spearman": -0.306,
+          "p": 0.249
+        },
+        "Pancreas": {
+          "n": 28,
+          "spearman": -0.287,
+          "p": 0.138
+        },
+        "Esophagus/Stomach": {
+          "n": 51,
+          "spearman": -0.219,
+          "p": 0.123
+        },
+        "Skin": {
+          "n": 38,
+          "spearman": -0.19,
+          "p": 0.253
+        },
+        "Kidney": {
+          "n": 20,
+          "spearman": -0.188,
+          "p": 0.427
+        },
+        "Uterus": {
+          "n": 16,
+          "spearman": -0.171,
+          "p": 0.528
+        },
+        "CNS/Brain": {
+          "n": 38,
+          "spearman": -0.132,
+          "p": 0.431
+        },
+        "Ovary/Fallopian Tube": {
+          "n": 34,
+          "spearman": -0.121,
+          "p": 0.494
+        },
+        "Bowel": {
+          "n": 43,
+          "spearman": -0.111,
+          "p": 0.48
+        },
+        "Lung": {
+          "n": 137,
+          "spearman": -0.077,
+          "p": 0.374
+        },
+        "Head and Neck": {
+          "n": 26,
+          "spearman": -0.063,
+          "p": 0.759
+        },
+        "Lymphoid": {
+          "n": 87,
+          "spearman": 0.024,
+          "p": 0.826
+        },
+        "Myeloid": {
+          "n": 31,
+          "spearman": 0.067,
+          "p": 0.721
+        },
+        "Peripheral Nervous System": {
+          "n": 19,
+          "spearman": 0.116,
+          "p": 0.637
+        },
+        "Bone": {
+          "n": 19,
+          "spearman": 0.139,
+          "p": 0.571
+        }
+      }
+    },
+    {
+      "drug": "AZD3759",
+      "target_gene": "EGFR",
+      "platform": "GDSC2",
+      "n_models": 717,
+      "rho": 0.020876765451351205,
+      "p_raw": 0.5767763691509257,
+      "increment": 0.020987294131308842,
+      "ci": [
+        -0.010205631106743518,
+        0.04818647260920525
+      ],
+      "within_pooled": -0.10388226703625823,
+      "robustness": {
+        "plus_growth_rate": 0.0204
+      },
+      "null_A_masked_rate": 0.0,
+      "null_B_masked_rate": 0.0,
+      "null_B_mean_increment": -0.00181,
+      "empirical_p_vs_null_B": 0.0025,
+      "strata": {
+        "Bladder/Urinary Tract": {
+          "n": 16,
+          "spearman": -0.615,
+          "p": 0.0113
+        },
+        "Uterus": {
+          "n": 16,
+          "spearman": -0.397,
+          "p": 0.128
+        },
+        "Esophagus/Stomach": {
+          "n": 51,
+          "spearman": -0.39,
+          "p": 0.00466
+        },
+        "Kidney": {
+          "n": 20,
+          "spearman": -0.22,
+          "p": 0.352
+        },
+        "Breast": {
+          "n": 46,
+          "spearman": -0.196,
+          "p": 0.191
+        },
+        "Bone": {
+          "n": 19,
+          "spearman": -0.188,
+          "p": 0.442
+        },
+        "Skin": {
+          "n": 38,
+          "spearman": -0.164,
+          "p": 0.324
+        },
+        "Myeloid": {
+          "n": 31,
+          "spearman": -0.152,
+          "p": 0.413
+        },
+        "CNS/Brain": {
+          "n": 38,
+          "spearman": -0.149,
+          "p": 0.371
+        },
+        "Lung": {
+          "n": 137,
+          "spearman": -0.08,
+          "p": 0.354
+        },
+        "Ovary/Fallopian Tube": {
+          "n": 34,
+          "spearman": -0.07,
+          "p": 0.693
+        },
+        "Lymphoid": {
+          "n": 87,
+          "spearman": -0.031,
+          "p": 0.774
+        },
+        "Head and Neck": {
+          "n": 26,
+          "spearman": -0.015,
+          "p": 0.941
+        },
+        "Bowel": {
+          "n": 42,
+          "spearman": 0.139,
+          "p": 0.379
+        },
+        "Pancreas": {
+          "n": 28,
+          "spearman": 0.236,
+          "p": 0.227
+        },
+        "Peripheral Nervous System": {
+          "n": 19,
+          "spearman": 0.335,
+          "p": 0.161
+        }
+      }
+    }
+  ],
+  "null_calibration": {},
+  "bcl2_control": [
+    {
+      "drug": "ABT737",
+      "n_models": 710,
+      "spearman_raw": -0.3941,
+      "r2_lineage": 0.2148,
+      "increment": 0.14,
+      "ci_lo": 0.0868,
+      "ci_hi": 0.1903,
+      "verdict": "survives"
+    },
+    {
+      "drug": "Navitoclax",
+      "n_models": 718,
+      "spearman_raw": -0.362,
+      "r2_lineage": 0.197,
+      "increment": 0.1296,
+      "ci_lo": 0.0804,
+      "ci_hi": 0.1776,
+      "verdict": "survives"
+    },
+    {
+      "drug": "Venetoclax",
+      "n_models": 711,
+      "spearman_raw": -0.4585,
+      "r2_lineage": 0.3796,
+      "increment": 0.1034,
+      "ci_lo": 0.0596,
+      "ci_hi": 0.1475,
+      "verdict": "survives"
+    },
+    {
+      "drug": "Obatoclax Mesylate",
+      "n_models": 652,
+      "spearman_raw": -0.012,
+      "r2_lineage": 0.014,
+      "increment": 0.0035,
+      "ci_lo": -0.0128,
+      "ci_hi": 0.0195,
+      "verdict": "no_association"
+    },
+    {
+      "drug": "Sabutoclax",
+      "n_models": 662,
+      "spearman_raw": -0.3036,
+      "r2_lineage": 0.1358,
+      "increment": -0.0002,
+      "ci_lo": -0.0079,
+      "ci_hi": 0.0075,
+      "verdict": "lineage_explained"
+    },
+    {
+      "drug": "TW 37",
+      "n_models": 284,
+      "spearman_raw": -0.2724,
+      "r2_lineage": -0.0144,
+      "increment": -0.0041,
+      "ci_lo": -0.0196,
+      "ci_hi": 0.0111,
+      "verdict": "lineage_explained"
+    }
+  ],
+  "same_target_replication": {
+    "EGFR": [
+      {
+        "drug": "Cetuximab",
+        "n_models": 637,
+        "spearman_raw": -0.2928,
+        "p_raw": 0.0,
+        "increment": 0.0649,
+        "ci_lo": 0.0244,
+        "verdict": "survives"
+      },
+      {
+        "drug": "AZD8931",
+        "n_models": 675,
+        "spearman_raw": -0.3077,
+        "p_raw": 0.0,
+        "increment": 0.0397,
+        "ci_lo": 0.0059,
+        "verdict": "inconclusive"
+      },
+      {
+        "drug": "Sapitinib",
+        "n_models": 717,
+        "spearman_raw": -0.124,
+        "p_raw": 0.0009,
+        "increment": 0.0358,
+        "ci_lo": 0.0042,
+        "verdict": "inconclusive"
+      },
+      {
+        "drug": "AZD3759",
+        "n_models": 717,
+        "spearman_raw": 0.0209,
+        "p_raw": 0.5768,
+        "increment": 0.0305,
+        "ci_lo": 0.0019,
+        "verdict": "lineage_masked"
+      },
+      {
+        "drug": "Gefitinib",
+        "n_models": 711,
+        "spearman_raw": 0.0155,
+        "p_raw": 0.6807,
+        "increment": 0.0216,
+        "ci_lo": -0.0054,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Erlotinib",
+        "n_models": 253,
+        "spearman_raw": -0.0313,
+        "p_raw": 0.6208,
+        "increment": 0.0162,
+        "ci_lo": -0.0638,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "CUDC-101",
+        "n_models": 670,
+        "spearman_raw": 0.3076,
+        "p_raw": 0.0,
+        "increment": 0.0081,
+        "ci_lo": -0.0069,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "AST-1306",
+        "n_models": 674,
+        "spearman_raw": -0.013,
+        "p_raw": 0.7364,
+        "increment": 0.0069,
+        "ci_lo": -0.007,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Pelitinib",
+        "n_models": 683,
+        "spearman_raw": 0.0675,
+        "p_raw": 0.0777,
+        "increment": 0.0068,
+        "ci_lo": -0.0128,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Afatinib",
+        "n_models": 717,
+        "spearman_raw": 0.1339,
+        "p_raw": 0.0003,
+        "increment": 0.0018,
+        "ci_lo": -0.0121,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "CI-1033",
+        "n_models": 682,
+        "spearman_raw": 0.1296,
+        "p_raw": 0.0007,
+        "increment": -0.0008,
+        "ci_lo": -0.0031,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Lapatinib",
+        "n_models": 254,
+        "spearman_raw": -0.1153,
+        "p_raw": 0.0667,
+        "increment": -0.0009,
+        "ci_lo": -0.0741,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Foretinib",
+        "n_models": 681,
+        "spearman_raw": 0.1604,
+        "p_raw": 0.0,
+        "increment": -0.0017,
+        "ci_lo": -0.0091,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Osimertinib",
+        "n_models": 710,
+        "spearman_raw": 0.0846,
+        "p_raw": 0.0242,
+        "increment": -0.0042,
+        "ci_lo": -0.0122,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "PF-00299804",
+        "n_models": 679,
+        "spearman_raw": 0.1827,
+        "p_raw": 0.0,
+        "increment": -0.0101,
+        "ci_lo": -0.0191,
+        "verdict": "no_association"
+      }
+    ],
+    "ERBB2": [
+      {
+        "drug": "Sapitinib",
+        "n_models": 717,
+        "spearman_raw": -0.1902,
+        "p_raw": 0.0,
+        "increment": 0.0773,
+        "ci_lo": 0.0371,
+        "verdict": "survives"
+      },
+      {
+        "drug": "AZD8931",
+        "n_models": 675,
+        "spearman_raw": -0.3261,
+        "p_raw": 0.0,
+        "increment": 0.0652,
+        "ci_lo": 0.0336,
+        "verdict": "survives"
+      },
+      {
+        "drug": "Lapatinib",
+        "n_models": 254,
+        "spearman_raw": -0.1177,
+        "p_raw": 0.061,
+        "increment": 0.0626,
+        "ci_lo": -0.0259,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Afatinib",
+        "n_models": 717,
+        "spearman_raw": 0.06,
+        "p_raw": 0.1085,
+        "increment": 0.0579,
+        "ci_lo": 0.0068,
+        "verdict": "lineage_masked"
+      },
+      {
+        "drug": "CP724714",
+        "n_models": 683,
+        "spearman_raw": 0.0441,
+        "p_raw": 0.2498,
+        "increment": 0.0513,
+        "ci_lo": 0.001,
+        "verdict": "lineage_masked"
+      },
+      {
+        "drug": "PF-00299804",
+        "n_models": 679,
+        "spearman_raw": 0.0023,
+        "p_raw": 0.9518,
+        "increment": 0.048,
+        "ci_lo": 0.0107,
+        "verdict": "survives"
+      },
+      {
+        "drug": "CI-1033",
+        "n_models": 682,
+        "spearman_raw": -0.0596,
+        "p_raw": 0.1197,
+        "increment": 0.0262,
+        "ci_lo": -0.0058,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "CUDC-101",
+        "n_models": 670,
+        "spearman_raw": 0.262,
+        "p_raw": 0.0,
+        "increment": -0.0016,
+        "ci_lo": -0.0045,
+        "verdict": "no_association"
+      }
+    ],
+    "PDGFRA": [
+      {
+        "drug": "Pazopanib",
+        "n_models": 654,
+        "spearman_raw": -0.147,
+        "p_raw": 0.0002,
+        "increment": 0.0237,
+        "ci_lo": -0.0089,
+        "verdict": "inconclusive"
+      },
+      {
+        "drug": "Ponatinib",
+        "n_models": 660,
+        "spearman_raw": -0.0925,
+        "p_raw": 0.0175,
+        "increment": 0.0197,
+        "ci_lo": 0.0021,
+        "verdict": "lineage_masked"
+      },
+      {
+        "drug": "Masitinib",
+        "n_models": 682,
+        "spearman_raw": -0.0206,
+        "p_raw": 0.5907,
+        "increment": 0.0047,
+        "ci_lo": -0.0056,
+        "verdict": "no_association"
+      },
+      {
+        "drug": "Amuvatinib",
+        "n_models": 678,
+        "spearman_raw": 0.0783,
+        "p_raw": 0.0415,
+        "increment": -0.0107,
+        "ci_lo": -0.0162,
+        "verdict": "no_association"
+      }
+    ]
+  }
+}

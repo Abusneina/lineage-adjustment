@@ -1,0 +1,1088 @@
+{
+  "n_models": 1206,
+  "bootstrap": 2000,
+  "seed": 20261223,
+  "covariates": "lineage one-hot, growth rate, target gene's own expression",
+  "candidates": [
+    {
+      "screen": "A_paralog",
+      "candidate": "EFR3A given low EFR3B",
+      "target": "EFR3A",
+      "predictor": "EFR3B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.6113,
+      "lineage_adj_diff": -0.4193,
+      "fully_adjusted_diff": -0.5472,
+      "ci95": [
+        -0.5993170006388923,
+        -0.4935509409585458
+      ],
+      "cohens_d": -1.1792,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "SKP2 given RB1 damaging",
+      "target": "SKP2",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.6309,
+      "lineage_adj_diff": -0.532,
+      "fully_adjusted_diff": -0.5304,
+      "ci95": [
+        -0.6558750945338552,
+        -0.40753042571056103
+      ],
+      "cohens_d": -1.1493,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "SHOC2 given NRAS hotspot",
+      "target": "SHOC2",
+      "predictor": "NRAS hotspot mutation",
+      "n_group": 58,
+      "n_total": 1206,
+      "raw_diff": -0.4256,
+      "lineage_adj_diff": -0.4014,
+      "fully_adjusted_diff": -0.4407,
+      "ci95": [
+        -0.5608263417870267,
+        -0.3206419867262364
+      ],
+      "cohens_d": -1.2908,
+      "q_lineage_adj": 0.0001,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "GSPT1 given low GSPT2",
+      "target": "GSPT1",
+      "predictor": "GSPT2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.4527,
+      "lineage_adj_diff": -0.3107,
+      "fully_adjusted_diff": -0.4244,
+      "ci95": [
+        -0.4921982276440439,
+        -0.360087290749019
+      ],
+      "cohens_d": -0.6483,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "SRSF7 given BRCA1 damaging",
+      "target": "SRSF7",
+      "predictor": "BRCA1 damaging mutation",
+      "n_group": 24,
+      "n_total": 1206,
+      "raw_diff": -0.3674,
+      "lineage_adj_diff": -0.4124,
+      "fully_adjusted_diff": -0.4239,
+      "ci95": [
+        -0.6095657485868988,
+        -0.26466670802126013
+      ],
+      "cohens_d": -0.8164,
+      "q_lineage_adj": 0.0869,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "MAPK1 given BRAF hotspot",
+      "target": "MAPK1",
+      "predictor": "BRAF hotspot mutation",
+      "n_group": 89,
+      "n_total": 1206,
+      "raw_diff": -0.609,
+      "lineage_adj_diff": -0.2614,
+      "fully_adjusted_diff": -0.4123,
+      "ci95": [
+        -0.5373420256954253,
+        -0.28986901593519293
+      ],
+      "cohens_d": -0.9056,
+      "q_lineage_adj": 0.0165,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "RAF1 given NRAS hotspot",
+      "target": "RAF1",
+      "predictor": "NRAS hotspot mutation",
+      "n_group": 58,
+      "n_total": 1206,
+      "raw_diff": -0.4299,
+      "lineage_adj_diff": -0.3771,
+      "fully_adjusted_diff": -0.4067,
+      "ci95": [
+        -0.5293780026435793,
+        -0.28694495177244
+      ],
+      "cohens_d": -1.3786,
+      "q_lineage_adj": 0.0006,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "MDM2 given CTNNB1 hotspot",
+      "target": "MDM2",
+      "predictor": "CTNNB1 hotspot mutation",
+      "n_group": 34,
+      "n_total": 1206,
+      "raw_diff": -0.3711,
+      "lineage_adj_diff": -0.4598,
+      "fully_adjusted_diff": -0.3933,
+      "ci95": [
+        -0.5821874443943225,
+        -0.2044335501013226
+      ],
+      "cohens_d": -0.7813,
+      "q_lineage_adj": 0.0847,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "CHMP4B given low CHMP4C",
+      "target": "CHMP4B",
+      "predictor": "CHMP4C low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.6245,
+      "lineage_adj_diff": -0.1841,
+      "fully_adjusted_diff": -0.3876,
+      "ci95": [
+        -0.4955656470259921,
+        -0.2899756778435551
+      ],
+      "cohens_d": -0.3298,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "E2F3 given RB1 damaging",
+      "target": "E2F3",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.484,
+      "lineage_adj_diff": -0.4085,
+      "fully_adjusted_diff": -0.3785,
+      "ci95": [
+        -0.491721352095569,
+        -0.26813594127732765
+      ],
+      "cohens_d": -1.2025,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "MAGOH given low MAGOHB",
+      "target": "MAGOH",
+      "predictor": "MAGOHB low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3228,
+      "lineage_adj_diff": -0.2835,
+      "fully_adjusted_diff": -0.3658,
+      "ci95": [
+        -0.430587028707308,
+        -0.3056398060343743
+      ],
+      "cohens_d": -0.6642,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "MAP2K1 given BRAF hotspot",
+      "target": "MAP2K1",
+      "predictor": "BRAF hotspot mutation",
+      "n_group": 89,
+      "n_total": 1206,
+      "raw_diff": -0.3695,
+      "lineage_adj_diff": -0.2235,
+      "fully_adjusted_diff": -0.3521,
+      "ci95": [
+        -0.44365564210421293,
+        -0.27179493533741117
+      ],
+      "cohens_d": -1.1862,
+      "q_lineage_adj": 0.0002,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "CHMP4B given low CHMP4A",
+      "target": "CHMP4B",
+      "predictor": "CHMP4A low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3926,
+      "lineage_adj_diff": -0.274,
+      "fully_adjusted_diff": -0.305,
+      "ci95": [
+        -0.371340674832373,
+        -0.23905738474481705
+      ],
+      "cohens_d": -0.5031,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "RBM39 given BRCA2 damaging",
+      "target": "RBM39",
+      "predictor": "BRCA2 damaging mutation",
+      "n_group": 40,
+      "n_total": 1206,
+      "raw_diff": -0.2618,
+      "lineage_adj_diff": -0.3017,
+      "fully_adjusted_diff": -0.3006,
+      "ci95": [
+        -0.4360451864164151,
+        -0.17869280161467835
+      ],
+      "cohens_d": -0.6553,
+      "q_lineage_adj": 0.0156,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "WRN given ARID1A damaging",
+      "target": "WRN",
+      "predictor": "ARID1A damaging mutation",
+      "n_group": 139,
+      "n_total": 1206,
+      "raw_diff": -0.3422,
+      "lineage_adj_diff": -0.2558,
+      "fully_adjusted_diff": -0.2975,
+      "ci95": [
+        -0.4150177143299062,
+        -0.1898155396266693
+      ],
+      "cohens_d": -0.8209,
+      "q_lineage_adj": 0.0391,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "NMT1 given low NMT2",
+      "target": "NMT1",
+      "predictor": "NMT2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2871,
+      "lineage_adj_diff": -0.2236,
+      "fully_adjusted_diff": -0.2787,
+      "ci95": [
+        -0.32190989600751985,
+        -0.23384804407875603
+      ],
+      "cohens_d": -0.6774,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "TTC7A given low TTC7B",
+      "target": "TTC7A",
+      "predictor": "TTC7B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3253,
+      "lineage_adj_diff": -0.1885,
+      "fully_adjusted_diff": -0.2755,
+      "ci95": [
+        -0.32078629951321935,
+        -0.23622797398477333
+      ],
+      "cohens_d": -0.6995,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "RRAGC given low RRAGD",
+      "target": "RRAGC",
+      "predictor": "RRAGD low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2735,
+      "lineage_adj_diff": -0.2243,
+      "fully_adjusted_diff": -0.2649,
+      "ci95": [
+        -0.3040571647739573,
+        -0.22579006446142671
+      ],
+      "cohens_d": -0.8008,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "CFL1 given low DSTN",
+      "target": "CFL1",
+      "predictor": "DSTN low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3379,
+      "lineage_adj_diff": -0.1836,
+      "fully_adjusted_diff": -0.2609,
+      "ci95": [
+        -0.32160819797195933,
+        -0.20134264700295823
+      ],
+      "cohens_d": -0.4691,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "ATL2 given low ATL3",
+      "target": "ATL2",
+      "predictor": "ATL3 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.224,
+      "lineage_adj_diff": -0.2082,
+      "fully_adjusted_diff": -0.2573,
+      "ci95": [
+        -0.31712691041564445,
+        -0.20172413149669527
+      ],
+      "cohens_d": -0.5547,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "ATP1A1 given low ATP1A3",
+      "target": "ATP1A1",
+      "predictor": "ATP1A3 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2769,
+      "lineage_adj_diff": -0.2363,
+      "fully_adjusted_diff": -0.2561,
+      "ci95": [
+        -0.33032040670153967,
+        -0.18514327107060924
+      ],
+      "cohens_d": -0.3927,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "DDX39B given low DDX39A",
+      "target": "DDX39B",
+      "predictor": "DDX39A low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2269,
+      "lineage_adj_diff": -0.1807,
+      "fully_adjusted_diff": -0.2554,
+      "ci95": [
+        -0.30328262661753463,
+        -0.2112167534403829
+      ],
+      "cohens_d": -0.6013,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "PTK2 given low PTK2B",
+      "target": "PTK2",
+      "predictor": "PTK2B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3155,
+      "lineage_adj_diff": -0.1905,
+      "fully_adjusted_diff": -0.247,
+      "ci95": [
+        -0.30172854847852404,
+        -0.19088315345399182
+      ],
+      "cohens_d": -0.5137,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "VPS4A given low VPS4B",
+      "target": "VPS4A",
+      "predictor": "VPS4B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2319,
+      "lineage_adj_diff": -0.2275,
+      "fully_adjusted_diff": -0.245,
+      "ci95": [
+        -0.3017206704093562,
+        -0.19207365137889215
+      ],
+      "cohens_d": -0.6453,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "ACO2 given low ACO1",
+      "target": "ACO2",
+      "predictor": "ACO1 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2701,
+      "lineage_adj_diff": -0.2098,
+      "fully_adjusted_diff": -0.2441,
+      "ci95": [
+        -0.30536689658527316,
+        -0.18130028213338076
+      ],
+      "cohens_d": -0.4547,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "CDK2 given RB1 damaging",
+      "target": "CDK2",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.285,
+      "lineage_adj_diff": -0.2296,
+      "fully_adjusted_diff": -0.2431,
+      "ci95": [
+        -0.33684704270376814,
+        -0.15041391093535134
+      ],
+      "cohens_d": -0.6709,
+      "q_lineage_adj": 0.0042,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "ARID1B given ARID1A damaging",
+      "target": "ARID1B",
+      "predictor": "ARID1A damaging mutation",
+      "n_group": 139,
+      "n_total": 1206,
+      "raw_diff": -0.2439,
+      "lineage_adj_diff": -0.2111,
+      "fully_adjusted_diff": -0.2375,
+      "ci95": [
+        -0.3007939387606951,
+        -0.17105290579389915
+      ],
+      "cohens_d": -0.9851,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "FERMT2 given low FERMT1",
+      "target": "FERMT2",
+      "predictor": "FERMT1 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3827,
+      "lineage_adj_diff": -0.1792,
+      "fully_adjusted_diff": -0.234,
+      "ci95": [
+        -0.30377878263419267,
+        -0.16577888392311282
+      ],
+      "cohens_d": -0.3845,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "TBL1XR1 given low TBL1X",
+      "target": "TBL1XR1",
+      "predictor": "TBL1X low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.233,
+      "lineage_adj_diff": -0.1956,
+      "fully_adjusted_diff": -0.2263,
+      "ci95": [
+        -0.27253052380214776,
+        -0.18061117889743747
+      ],
+      "cohens_d": -0.5911,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "DNM2 given low DNM1",
+      "target": "DNM2",
+      "predictor": "DNM1 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.3037,
+      "lineage_adj_diff": -0.1764,
+      "fully_adjusted_diff": -0.2245,
+      "ci95": [
+        -0.27915183321241815,
+        -0.16801196697838097
+      ],
+      "cohens_d": -0.4003,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "TP53 given RB1 damaging",
+      "target": "TP53",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.2257,
+      "lineage_adj_diff": -0.2029,
+      "fully_adjusted_diff": -0.2209,
+      "ci95": [
+        -0.3025306322574491,
+        -0.1320714412940398
+      ],
+      "cohens_d": -0.4144,
+      "q_lineage_adj": 0.0016,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "VPS4B given low VPS4A",
+      "target": "VPS4B",
+      "predictor": "VPS4A low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2428,
+      "lineage_adj_diff": -0.1894,
+      "fully_adjusted_diff": -0.2182,
+      "ci95": [
+        -0.2688617570318704,
+        -0.17109471257045303
+      ],
+      "cohens_d": -0.5401,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "EFR3A given CDKN2A damaging",
+      "target": "EFR3A",
+      "predictor": "CDKN2A damaging mutation",
+      "n_group": 130,
+      "n_total": 1206,
+      "raw_diff": -0.2479,
+      "lineage_adj_diff": -0.1794,
+      "fully_adjusted_diff": -0.2075,
+      "ci95": [
+        -0.29944409034773267,
+        -0.11909664646968618
+      ],
+      "cohens_d": -0.4499,
+      "q_lineage_adj": 0.0847,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "U2SURP given BRCA2 damaging",
+      "target": "U2SURP",
+      "predictor": "BRCA2 damaging mutation",
+      "n_group": 40,
+      "n_total": 1206,
+      "raw_diff": -0.1611,
+      "lineage_adj_diff": -0.229,
+      "fully_adjusted_diff": -0.2069,
+      "ci95": [
+        -0.32829398773544444,
+        -0.1140719387797463
+      ],
+      "cohens_d": -0.5312,
+      "q_lineage_adj": 0.0215,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "TP53BP1 given TP53 damaging",
+      "target": "TP53BP1",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.2281,
+      "lineage_adj_diff": -0.1637,
+      "fully_adjusted_diff": -0.2043,
+      "ci95": [
+        -0.23352987468016323,
+        -0.17577976624951835
+      ],
+      "cohens_d": -0.7812,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "WNK1 given low WNK2",
+      "target": "WNK1",
+      "predictor": "WNK2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2039,
+      "lineage_adj_diff": -0.1503,
+      "fully_adjusted_diff": -0.2014,
+      "ci95": [
+        -0.2633630739620687,
+        -0.14222965596357925
+      ],
+      "cohens_d": -0.3529,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "TUBB given TP53 damaging",
+      "target": "TUBB",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.107,
+      "lineage_adj_diff": -0.1746,
+      "fully_adjusted_diff": -0.1957,
+      "ci95": [
+        -0.28042675381663756,
+        -0.11613697896397032
+      ],
+      "cohens_d": -0.2433,
+      "q_lineage_adj": 0.0155,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "IMPDH2 given low IMPDH1",
+      "target": "IMPDH2",
+      "predictor": "IMPDH1 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1985,
+      "lineage_adj_diff": -0.1773,
+      "fully_adjusted_diff": -0.1944,
+      "ci95": [
+        -0.234266271621968,
+        -0.15537122498088868
+      ],
+      "cohens_d": -0.608,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "UBE2N given TP53 damaging",
+      "target": "UBE2N",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.201,
+      "lineage_adj_diff": -0.1535,
+      "fully_adjusted_diff": -0.1927,
+      "ci95": [
+        -0.25530736920544195,
+        -0.13104528114519437
+      ],
+      "cohens_d": -0.3388,
+      "q_lineage_adj": 0.0003,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "UBE2Q1 given RB1 damaging",
+      "target": "UBE2Q1",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.2205,
+      "lineage_adj_diff": -0.1848,
+      "fully_adjusted_diff": -0.1883,
+      "ci95": [
+        -0.26511207334416204,
+        -0.1184879413598888
+      ],
+      "cohens_d": -0.7096,
+      "q_lineage_adj": 0.0103,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "ALDOA given low ALDOC",
+      "target": "ALDOA",
+      "predictor": "ALDOC low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1994,
+      "lineage_adj_diff": -0.1696,
+      "fully_adjusted_diff": -0.185,
+      "ci95": [
+        -0.24389569289420496,
+        -0.13042854826958714
+      ],
+      "cohens_d": -0.3637,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "STAG2 given low STAG1",
+      "target": "STAG2",
+      "predictor": "STAG1 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1834,
+      "lineage_adj_diff": -0.1316,
+      "fully_adjusted_diff": -0.1839,
+      "ci95": [
+        -0.23865283617222566,
+        -0.1326567780938489
+      ],
+      "cohens_d": -0.3825,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "TFDP1 given low TFDP2",
+      "target": "TFDP1",
+      "predictor": "TFDP2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1554,
+      "lineage_adj_diff": -0.1533,
+      "fully_adjusted_diff": -0.1833,
+      "ci95": [
+        -0.22123783843053557,
+        -0.14679305152580505
+      ],
+      "cohens_d": -0.562,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "RCE1 given NRAS hotspot",
+      "target": "RCE1",
+      "predictor": "NRAS hotspot mutation",
+      "n_group": 58,
+      "n_total": 1206,
+      "raw_diff": -0.1778,
+      "lineage_adj_diff": -0.167,
+      "fully_adjusted_diff": -0.183,
+      "ci95": [
+        -0.2579916678391958,
+        -0.11602318282416799
+      ],
+      "cohens_d": -0.8966,
+      "q_lineage_adj": 0.028,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "PRDX1 given low PRDX2",
+      "target": "PRDX1",
+      "predictor": "PRDX2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1894,
+      "lineage_adj_diff": -0.1581,
+      "fully_adjusted_diff": -0.1828,
+      "ci95": [
+        -0.22084635264611543,
+        -0.14304205408294138
+      ],
+      "cohens_d": -0.6164,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "USP28 given TP53 damaging",
+      "target": "USP28",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.1827,
+      "lineage_adj_diff": -0.1478,
+      "fully_adjusted_diff": -0.1795,
+      "ci95": [
+        -0.20873918807508393,
+        -0.15146033242208037
+      ],
+      "cohens_d": -0.741,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "PPP2R1A given low PPP2R1B",
+      "target": "PPP2R1A",
+      "predictor": "PPP2R1B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1998,
+      "lineage_adj_diff": -0.1494,
+      "fully_adjusted_diff": -0.1744,
+      "ci95": [
+        -0.23774609985305115,
+        -0.11240117887510119
+      ],
+      "cohens_d": -0.3014,
+      "q_lineage_adj": 0.0003,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "PRELID3B given low PRELID3A",
+      "target": "PRELID3B",
+      "predictor": "PRELID3A low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2157,
+      "lineage_adj_diff": -0.1558,
+      "fully_adjusted_diff": -0.1739,
+      "ci95": [
+        -0.22763448311803217,
+        -0.12418860847254731
+      ],
+      "cohens_d": -0.3935,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "DYRK1A given RB1 damaging",
+      "target": "DYRK1A",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.1794,
+      "lineage_adj_diff": -0.1854,
+      "fully_adjusted_diff": -0.1723,
+      "ci95": [
+        -0.24902724178642816,
+        -0.0926267212396628
+      ],
+      "cohens_d": -0.481,
+      "q_lineage_adj": 0.0117,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "TFDP1 given RB1 damaging",
+      "target": "TFDP1",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.2371,
+      "lineage_adj_diff": -0.203,
+      "fully_adjusted_diff": -0.1703,
+      "ci95": [
+        -0.25438114081888935,
+        -0.08543477463785748
+      ],
+      "cohens_d": -0.4913,
+      "q_lineage_adj": 0.0179,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "DYNLL1 given low DYNLL2",
+      "target": "DYNLL1",
+      "predictor": "DYNLL2 low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.173,
+      "lineage_adj_diff": -0.1582,
+      "fully_adjusted_diff": -0.1697,
+      "ci95": [
+        -0.2111202337214573,
+        -0.1293526609352252
+      ],
+      "cohens_d": -0.505,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "EFL1 given SMAD4 damaging",
+      "target": "EFL1",
+      "predictor": "SMAD4 damaging mutation",
+      "n_group": 65,
+      "n_total": 1206,
+      "raw_diff": -0.2018,
+      "lineage_adj_diff": -0.146,
+      "fully_adjusted_diff": -0.1669,
+      "ci95": [
+        -0.24389170460439863,
+        -0.08743201010961217
+      ],
+      "cohens_d": -0.4854,
+      "q_lineage_adj": 0.099,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "RICTOR given PIK3CA hotspot",
+      "target": "RICTOR",
+      "predictor": "PIK3CA hotspot mutation",
+      "n_group": 123,
+      "n_total": 1206,
+      "raw_diff": -0.142,
+      "lineage_adj_diff": -0.1428,
+      "fully_adjusted_diff": -0.1664,
+      "ci95": [
+        -0.22830552246350216,
+        -0.10431048063337711
+      ],
+      "cohens_d": -0.493,
+      "q_lineage_adj": 0.0116,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "CHMP3 given low CHMP2A",
+      "target": "CHMP3",
+      "predictor": "CHMP2A low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.1672,
+      "lineage_adj_diff": -0.1437,
+      "fully_adjusted_diff": -0.1623,
+      "ci95": [
+        -0.20569266805253017,
+        -0.11984971865673963
+      ],
+      "cohens_d": -0.4268,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "A_paralog",
+      "candidate": "CHMP4B given low CHMP2B",
+      "target": "CHMP4B",
+      "predictor": "CHMP2B low expression",
+      "n_group": 402,
+      "n_total": 1206,
+      "raw_diff": -0.2295,
+      "lineage_adj_diff": -0.1367,
+      "fully_adjusted_diff": -0.1589,
+      "ci95": [
+        -0.23124623898417945,
+        -0.08045239062576319
+      ],
+      "cohens_d": -0.2304,
+      "q_lineage_adj": 0.0064,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "MLST8 given PIK3CA hotspot",
+      "target": "MLST8",
+      "predictor": "PIK3CA hotspot mutation",
+      "n_group": 123,
+      "n_total": 1206,
+      "raw_diff": -0.1155,
+      "lineage_adj_diff": -0.1372,
+      "fully_adjusted_diff": -0.1581,
+      "ci95": [
+        -0.22995822605118396,
+        -0.08978812055579433
+      ],
+      "cohens_d": -0.4045,
+      "q_lineage_adj": 0.086,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "PLK1 given TP53 damaging",
+      "target": "PLK1",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.1629,
+      "lineage_adj_diff": -0.1431,
+      "fully_adjusted_diff": -0.1475,
+      "ci95": [
+        -0.23177818148948592,
+        -0.06799285279738099
+      ],
+      "cohens_d": -0.2022,
+      "q_lineage_adj": 0.0675,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "GAS1 given EGFR hotspot",
+      "target": "GAS1",
+      "predictor": "EGFR hotspot mutation",
+      "n_group": 15,
+      "n_total": 1206,
+      "raw_diff": -0.146,
+      "lineage_adj_diff": -0.1425,
+      "fully_adjusted_diff": -0.1382,
+      "ci95": [
+        -0.1875722532541552,
+        -0.0847069629719201
+      ],
+      "cohens_d": -0.8886,
+      "q_lineage_adj": 0.0404,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "CCNE2 given RB1 damaging",
+      "target": "CCNE2",
+      "predictor": "RB1 damaging mutation",
+      "n_group": 80,
+      "n_total": 1206,
+      "raw_diff": -0.1877,
+      "lineage_adj_diff": -0.1599,
+      "fully_adjusted_diff": -0.137,
+      "ci95": [
+        -0.19098687663061242,
+        -0.08424270627504941
+      ],
+      "cohens_d": -0.7588,
+      "q_lineage_adj": 0.0018,
+      "survives_full_adjustment": true
+    },
+    {
+      "screen": "C_genotype",
+      "candidate": "CDKN1A given TP53 damaging",
+      "target": "CDKN1A",
+      "predictor": "TP53 damaging mutation",
+      "n_group": 785,
+      "n_total": 1206,
+      "raw_diff": -0.2404,
+      "lineage_adj_diff": -0.1816,
+      "fully_adjusted_diff": -0.136,
+      "ci95": [
+        -0.17004856813411767,
+        -0.10263388271779994
+      ],
+      "cohens_d": -0.3774,
+      "q_lineage_adj": 0.0,
+      "survives_full_adjustment": true
+    }
+  ]
+}

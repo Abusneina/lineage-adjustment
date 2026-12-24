@@ -1,0 +1,168 @@
+{
+  "pairs": 482,
+  "compounds": 286,
+  "target_genes": 172,
+  "marginal_threshold": 0.01,
+  "zero_margin": 0.01,
+  "equivalence_margin": 0.02,
+  "survivor_accounting": {
+    "claims_with_marginal_support": 157,
+    "verdicts_within_claim_family": {
+      "lineage_explained": 85,
+      "inconclusive": 60,
+      "survives": 12
+    },
+    "survives_across_all_pairs": 15,
+    "survives_within_claim_family": 12,
+    "survives_outside_claim_family": [
+      {
+        "drug": "Crizotinib",
+        "target_gene": "ALK",
+        "marginal_spearman": 0.122,
+        "marginal_p": 0.0474,
+        "increment": 0.1383,
+        "ci": [
+          0.0166,
+          0.2609
+        ],
+        "within_lineage_spearman": -0.16,
+        "within_lineage_direction": "as claimed"
+      },
+      {
+        "drug": "PF-00299804",
+        "target_gene": "ERBB2",
+        "marginal_spearman": 0.002,
+        "marginal_p": 0.952,
+        "increment": 0.048,
+        "ci": [
+          0.0107,
+          0.0827
+        ],
+        "within_lineage_spearman": -0.171,
+        "within_lineage_direction": "as claimed"
+      },
+      {
+        "drug": "BAY AKT1",
+        "target_gene": "AKT3",
+        "marginal_spearman": 0.223,
+        "marginal_p": 2.02e-08,
+        "increment": 0.0421,
+        "ci": [
+          0.0117,
+          0.072
+        ],
+        "within_lineage_spearman": 0.189,
+        "within_lineage_direction": "opposite to the claim"
+      }
+    ],
+    "note": "The classification rule is evaluated in order, so a pair whose lower bound exceeds the zero margin is classified as surviving even when it also meets the masked condition."
+  },
+  "multiple_testing": {
+    "procedure": "Benjamini-Hochberg across all 482 marginal tests",
+    "q_le_0.05": 251,
+    "q_le_0.10": 276,
+    "claim_family_passing_q_0.05": 157,
+    "largest_q_in_claim_family": 0.02113
+  },
+  "marginal_threshold_sensitivity": [
+    {
+      "threshold": 0.05,
+      "claims": 189,
+      "survives": 12,
+      "lineage_explained": 109,
+      "inconclusive": 68,
+      "lineage_masked": 0,
+      "no_association": 0
+    },
+    {
+      "threshold": 0.01,
+      "claims": 157,
+      "survives": 12,
+      "lineage_explained": 85,
+      "inconclusive": 60,
+      "lineage_masked": 0,
+      "no_association": 0
+    },
+    {
+      "threshold": 0.001,
+      "claims": 119,
+      "survives": 12,
+      "lineage_explained": 60,
+      "inconclusive": 47,
+      "lineage_masked": 0,
+      "no_association": 0
+    },
+    {
+      "threshold": 0.0001,
+      "claims": 90,
+      "survives": 11,
+      "lineage_explained": 43,
+      "inconclusive": 36,
+      "lineage_masked": 0,
+      "no_association": 0
+    }
+  ],
+  "margin_sensitivity": [
+    {
+      "zero_margin": 0.005,
+      "equivalence_margin": 0.01,
+      "survives": 16,
+      "lineage_explained": 59,
+      "inconclusive": 82,
+      "survives_across_all_pairs": 20
+    },
+    {
+      "zero_margin": 0.01,
+      "equivalence_margin": 0.02,
+      "survives": 12,
+      "lineage_explained": 85,
+      "inconclusive": 60,
+      "survives_across_all_pairs": 15
+    },
+    {
+      "zero_margin": 0.02,
+      "equivalence_margin": 0.04,
+      "survives": 8,
+      "lineage_explained": 121,
+      "inconclusive": 28,
+      "survives_across_all_pairs": 8
+    },
+    {
+      "zero_margin": 0.03,
+      "equivalence_margin": 0.06,
+      "survives": 6,
+      "lineage_explained": 137,
+      "inconclusive": 14,
+      "survives_across_all_pairs": 6
+    },
+    {
+      "zero_margin": 0.05,
+      "equivalence_margin": 0.1,
+      "survives": 4,
+      "lineage_explained": 149,
+      "inconclusive": 4,
+      "survives_across_all_pairs": 4
+    }
+  ],
+  "two_sided_equivalence": {
+    "lineage_explained": 85,
+    "interval_inside_two_sided_margin": 83,
+    "lower_bound_below_minus_margin": 2,
+    "most_negative_lower_bound": -0.0221,
+    "most_negative_increment": -0.0127
+  },
+  "platform": {
+    "all_pairs": {
+      "GDSC1": 285,
+      "GDSC2": 197
+    },
+    "survivors": {
+      "GDSC2": 9,
+      "GDSC1": 6
+    },
+    "claim_family": {
+      "GDSC2": 91,
+      "GDSC1": 66
+    }
+  }
+}

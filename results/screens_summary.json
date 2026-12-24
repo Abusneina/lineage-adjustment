@@ -1,0 +1,34 @@
+{
+  "C": {
+    "tests": 427075,
+    "drivers": 25,
+    "hits_raw": 4741,
+    "hits_lineage_adjusted": 412,
+    "hits_surviving_both": 394
+  },
+  "A": {
+    "tests": 20747,
+    "hits_raw": 2249,
+    "hits_lineage_adjusted": 580,
+    "hits_surviving_both": 568,
+    "hits_in_expected_direction": 366
+  },
+  "B": {
+    "tests": 110,
+    "deleted_genes_tested": 31,
+    "hits_raw": 12,
+    "hits_lineage_adjusted": 10,
+    "hits_surviving_both": 10,
+    "hits_in_expected_direction": 3
+  },
+  "parameters": {
+    "n_models": 1206,
+    "min_group": 10,
+    "max_family": 8,
+    "deep_deletion_threshold": 0.25,
+    "low_expression_quantile": 0.3333333333333333,
+    "bh_q": 0.1,
+    "paralog_source": "HGNC gene groups, hgnc_complete_set.txt, 23 Dec 2026",
+    "note": "Exploratory pilot; no preregistration covers these screens."
+  }
+}

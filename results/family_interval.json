@@ -1,0 +1,34 @@
+{
+ "note": "Post hoc. The interval pools 15 fold assignments with 600 bootstrap draws in each, so it carries fold assignment as well as resampling. The frozen scan is unchanged. Half widths are (upper minus lower) divided by two in both cases.",
+ "fold_assignments": 15,
+ "bootstrap_per_assignment": 600,
+ "pairs_in_family": 157,
+ "pairs_rebuilt": 157,
+ "classification_frozen": {
+  "lineage_explained": 85,
+  "inconclusive": 60,
+  "survives": 12
+ },
+ "classification_pooled": {
+  "lineage_explained": 82,
+  "inconclusive": 65,
+  "survives": 10
+ },
+ "median_half_width_frozen": 0.0129,
+ "median_half_width_pooled": 0.0139,
+ "median_spread_of_increment_across_assignments": 0.0092,
+ "max_spread_of_increment_across_assignments": 0.095,
+ "pairs_that_change_class": 5,
+ "changes": [
+  {
+   "verdict_frozen": "lineage_explained",
+   "class_pooled": "inconclusive",
+   "n": 3
+  },
+  {
+   "verdict_frozen": "survives",
+   "class_pooled": "inconclusive",
+   "n": 2
+  }
+ ]
+}

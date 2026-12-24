@@ -1,0 +1,54 @@
+{
+  "A_paralog": {
+    "raw_hits": 2249,
+    "lost_after_adjustment": 1681,
+    "attrition": 0.7474,
+    "median_log_t_ratio": -0.3305,
+    "median_log_effect_ratio": -0.3613,
+    "median_log_se_ratio": 0.0282,
+    "share_of_median_drop_from_effect_shrinkage": 1.093,
+    "share_of_median_drop_from_se_inflation": -0.085,
+    "median_effect_retained_all_raw_hits": 0.697,
+    "median_effect_retained_lost_hits": 0.642,
+    "median_se_ratio_all_raw_hits": 0.972,
+    "lost_hits_keeping_80pc_of_effect": 329,
+    "lost_hits_losing_half_their_effect": 431
+  },
+  "C_genotype": {
+    "raw_hits": 4741,
+    "lost_after_adjustment": 4347,
+    "attrition": 0.9169,
+    "median_log_t_ratio": -0.4647,
+    "median_log_effect_ratio": -0.4804,
+    "median_log_se_ratio": 0.0219,
+    "share_of_median_drop_from_effect_shrinkage": 1.034,
+    "share_of_median_drop_from_se_inflation": -0.047,
+    "median_effect_retained_all_raw_hits": 0.619,
+    "median_effect_retained_lost_hits": 0.59,
+    "median_se_ratio_all_raw_hits": 0.978,
+    "lost_hits_keeping_80pc_of_effect": 840,
+    "lost_hits_losing_half_their_effect": 1698
+  },
+  "power_calibration": {
+    "permutations_per_cell": 300,
+    "planted_effects": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "indicators": [
+      "genotype:KRAS_hotspot",
+      "genotype:PIK3CA_hotspot",
+      "genotype:NFE2L2_hotspot",
+      "genotype:CDKN2A_damaging",
+      "genotype:KEAP1_damaging",
+      "genotype:BRCA1_damaging"
+    ],
+    "median_predicted_attrition_from_power_alone": 0.0,
+    "max_predicted_attrition_from_power_alone": 0.1772,
+    "note": "Within-lineage permutation destroys any gene-level signal while preserving lineage structure exactly, so a planted effect here is unconfounded by construction. Any attrition observed on the real data above this level is confounding."
+  }
+}

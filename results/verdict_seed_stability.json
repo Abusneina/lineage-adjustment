@@ -1,0 +1,375 @@
+{
+  "seeds": 60,
+  "folds": 5,
+  "bootstrap": 1000,
+  "cases": [
+    {
+      "drug": "Crizotinib",
+      "target_gene": "ALK",
+      "platform": "GDSC1",
+      "n_models": 264,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 0.633,
+        "no_association": 0.183,
+        "lineage_masked": 0.183
+      },
+      "increment_median": 0.1351,
+      "increment_iqr": [
+        0.1277,
+        0.1418
+      ],
+      "ci_lo_median": 0.0142,
+      "runs_with_ci_lo_above_zero": 0.817,
+      "within_lineage_spearman": -0.16,
+      "raw_spearman": 0.122,
+      "raw_p": 0.0474,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Ponatinib",
+      "target_gene": "PDGFRA",
+      "platform": "GDSC1",
+      "n_models": 660,
+      "scan_verdict": "lineage_masked",
+      "modal_verdict": "lineage_masked",
+      "verdict_shares": {
+        "lineage_masked": 0.65,
+        "no_association": 0.35
+      },
+      "increment_median": 0.0187,
+      "increment_iqr": [
+        0.0171,
+        0.0205
+      ],
+      "ci_lo_median": 0.0006,
+      "runs_with_ci_lo_above_zero": 0.65,
+      "within_lineage_spearman": -0.092,
+      "raw_spearman": -0.092,
+      "raw_p": 0.0175,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "AKT inhibitor VIII",
+      "target_gene": "AKT3",
+      "platform": "GDSC1",
+      "n_models": 660,
+      "scan_verdict": "inconclusive",
+      "modal_verdict": "inconclusive",
+      "verdict_shares": {
+        "inconclusive": 0.65,
+        "no_association": 0.333,
+        "survives": 0.017
+      },
+      "increment_median": 0.0313,
+      "increment_iqr": [
+        0.0287,
+        0.0337
+      ],
+      "ci_lo_median": 0.0021,
+      "runs_with_ci_lo_above_zero": 0.667,
+      "within_lineage_spearman": 0.146,
+      "raw_spearman": 0.204,
+      "raw_p": 1.27e-07,
+      "direction": "reversed within lineage"
+    },
+    {
+      "drug": "CP724714",
+      "target_gene": "ERBB2",
+      "platform": "GDSC1",
+      "n_models": 683,
+      "scan_verdict": "lineage_masked",
+      "modal_verdict": "lineage_masked",
+      "verdict_shares": {
+        "lineage_masked": 0.717,
+        "no_association": 0.283
+      },
+      "increment_median": 0.0519,
+      "increment_iqr": [
+        0.0481,
+        0.0535
+      ],
+      "ci_lo_median": 0.0025,
+      "runs_with_ci_lo_above_zero": 0.717,
+      "within_lineage_spearman": -0.087,
+      "raw_spearman": 0.044,
+      "raw_p": 0.25,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "PF-00299804",
+      "target_gene": "ERBB2",
+      "platform": "GDSC1",
+      "n_models": 679,
+      "scan_verdict": "survives",
+      "modal_verdict": "lineage_masked",
+      "verdict_shares": {
+        "lineage_masked": 0.767,
+        "survives": 0.167,
+        "no_association": 0.067
+      },
+      "increment_median": 0.0421,
+      "increment_iqr": [
+        0.0393,
+        0.0448
+      ],
+      "ci_lo_median": 0.0057,
+      "runs_with_ci_lo_above_zero": 0.933,
+      "within_lineage_spearman": -0.171,
+      "raw_spearman": 0.002,
+      "raw_p": 0.952,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Afatinib",
+      "target_gene": "ERBB2",
+      "platform": "GDSC2",
+      "n_models": 717,
+      "scan_verdict": "lineage_masked",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 0.9,
+        "lineage_masked": 0.1
+      },
+      "increment_median": 0.0655,
+      "increment_iqr": [
+        0.0622,
+        0.0681
+      ],
+      "ci_lo_median": 0.0172,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.117,
+      "raw_spearman": 0.06,
+      "raw_p": 0.109,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "BAY AKT1",
+      "target_gene": "AKT3",
+      "platform": "GDSC1",
+      "n_models": 620,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 0.6,
+        "inconclusive": 0.35,
+        "no_association": 0.05
+      },
+      "increment_median": 0.0417,
+      "increment_iqr": [
+        0.0397,
+        0.0442
+      ],
+      "ci_lo_median": 0.011,
+      "runs_with_ci_lo_above_zero": 0.95,
+      "within_lineage_spearman": 0.189,
+      "raw_spearman": 0.223,
+      "raw_p": 2.02e-08,
+      "direction": "reversed within lineage"
+    },
+    {
+      "drug": "BAY-HDAC11_1",
+      "target_gene": "HDAC11",
+      "platform": "GDSC1",
+      "n_models": 621,
+      "scan_verdict": "inconclusive",
+      "modal_verdict": "no_association",
+      "verdict_shares": {
+        "no_association": 1.0
+      },
+      "increment_median": 0.0154,
+      "increment_iqr": [
+        0.0132,
+        0.0182
+      ],
+      "ci_lo_median": -0.0071,
+      "runs_with_ci_lo_above_zero": 0.0,
+      "within_lineage_spearman": 0.117,
+      "raw_spearman": 0.215,
+      "raw_p": 5.9e-08,
+      "direction": "reversed within lineage"
+    },
+    {
+      "drug": "RAF_9304",
+      "target_gene": "ARAF",
+      "platform": "GDSC1",
+      "n_models": 679,
+      "scan_verdict": "inconclusive",
+      "modal_verdict": "no_association",
+      "verdict_shares": {
+        "no_association": 0.567,
+        "inconclusive": 0.433
+      },
+      "increment_median": 0.0187,
+      "increment_iqr": [
+        0.0177,
+        0.021
+      ],
+      "ci_lo_median": -0.0006,
+      "runs_with_ci_lo_above_zero": 0.433,
+      "within_lineage_spearman": 0.161,
+      "raw_spearman": 0.171,
+      "raw_p": 7.06e-06,
+      "direction": "reversed within lineage"
+    },
+    {
+      "drug": "AZD3759",
+      "target_gene": "EGFR",
+      "platform": "GDSC2",
+      "n_models": 717,
+      "scan_verdict": "lineage_masked",
+      "modal_verdict": "no_association",
+      "verdict_shares": {
+        "no_association": 0.85,
+        "lineage_masked": 0.15
+      },
+      "increment_median": 0.0245,
+      "increment_iqr": [
+        0.0227,
+        0.0267
+      ],
+      "ci_lo_median": -0.004,
+      "runs_with_ci_lo_above_zero": 0.15,
+      "within_lineage_spearman": -0.104,
+      "raw_spearman": 0.021,
+      "raw_p": 0.577,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Nutlin-3a (-)",
+      "target_gene": "MDM2",
+      "platform": "GDSC2",
+      "n_models": 719,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 1.0
+      },
+      "increment_median": 0.149,
+      "increment_iqr": [
+        0.1448,
+        0.1522
+      ],
+      "ci_lo_median": 0.1043,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.335,
+      "raw_spearman": -0.43,
+      "raw_p": 1.23e-33,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Venetoclax",
+      "target_gene": "BCL2",
+      "platform": "GDSC2",
+      "n_models": 711,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 1.0
+      },
+      "increment_median": 0.1012,
+      "increment_iqr": [
+        0.0989,
+        0.1051
+      ],
+      "ci_lo_median": 0.0576,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.232,
+      "raw_spearman": -0.458,
+      "raw_p": 3.03e-38,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Sabutoclax",
+      "target_gene": "BCL2",
+      "platform": "GDSC2",
+      "n_models": 662,
+      "scan_verdict": "lineage_explained",
+      "modal_verdict": "lineage_explained",
+      "verdict_shares": {
+        "lineage_explained": 1.0
+      },
+      "increment_median": -0.0006,
+      "increment_iqr": [
+        -0.0019,
+        0.0009
+      ],
+      "ci_lo_median": -0.0081,
+      "runs_with_ci_lo_above_zero": 0.0,
+      "within_lineage_spearman": -0.074,
+      "raw_spearman": -0.304,
+      "raw_p": 1.4e-15,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Sapitinib",
+      "target_gene": "ERBB2",
+      "platform": "GDSC2",
+      "n_models": 717,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 1.0
+      },
+      "increment_median": 0.0799,
+      "increment_iqr": [
+        0.0766,
+        0.0828
+      ],
+      "ci_lo_median": 0.0403,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.184,
+      "raw_spearman": -0.19,
+      "raw_p": 2.87e-07,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Cetuximab",
+      "target_gene": "EGFR",
+      "platform": "GDSC1",
+      "n_models": 637,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 0.983,
+        "inconclusive": 0.017
+      },
+      "increment_median": 0.061,
+      "increment_iqr": [
+        0.0566,
+        0.0634
+      ],
+      "ci_lo_median": 0.0204,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.204,
+      "raw_spearman": -0.293,
+      "raw_p": 4.61e-14,
+      "direction": "as claimed"
+    },
+    {
+      "drug": "Olaparib",
+      "target_gene": "PARP1",
+      "platform": "GDSC2",
+      "n_models": 718,
+      "scan_verdict": "survives",
+      "modal_verdict": "survives",
+      "verdict_shares": {
+        "survives": 0.95,
+        "inconclusive": 0.05
+      },
+      "increment_median": 0.0455,
+      "increment_iqr": [
+        0.0429,
+        0.0472
+      ],
+      "ci_lo_median": 0.0161,
+      "runs_with_ci_lo_above_zero": 1.0,
+      "within_lineage_spearman": -0.23,
+      "raw_spearman": -0.413,
+      "raw_p": 6.67e-31,
+      "direction": "as claimed"
+    }
+  ],
+  "note": "Each pair retested under independent fold assignments. A verdict holding in most runs is reportable; one that does not is reported as unstable at that effect size."
+}

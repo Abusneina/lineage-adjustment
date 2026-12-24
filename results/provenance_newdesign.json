@@ -1,0 +1,41 @@
+{
+  "built": "2026-12-23T15:19:11.220653+00:00",
+  "inputs": {
+    "CRISPRGeneEffect.csv": {
+      "bytes": 497139964,
+      "sha256": "1e0c492944a7297c0eda179081a1e81a1cfe41a97628facd7eddbdda1a7504ee"
+    },
+    "OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv": {
+      "bytes": 394997160,
+      "sha256": "252d1fedc7014953b19ffe5d68151b4df973c8078b12c9e5ccd97e292548d177"
+    },
+    "OmicsSomaticMutationsMatrixDamaging.csv": {
+      "bytes": 300957482,
+      "sha256": "736b7a82b4d1f234dc597a409d104186c282f01b0caa56365c27ff987ae49e20"
+    },
+    "OmicsSomaticMutationsMatrixHotspot.csv": {
+      "bytes": 2701956,
+      "sha256": "0cbdacdce2355d2dd600d3741a36ae093dbe77d7bee44bde97411b1e96973058"
+    },
+    "Model.csv": {
+      "bytes": 789805,
+      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
+    },
+    "CRISPRInferredSequenceGrowthRate.csv": {
+      "bytes": 203749,
+      "sha256": "ea052328251b77fe7eca4ca8eab9de9340155eee3ad2a78c0292f1dff7812d51"
+    },
+    "ScreenSequenceMap.csv": {
+      "bytes": 412684,
+      "sha256": "acaedf0549afda50e5f3df28645c5c2193acbdb9779f9f8099861b763d1be296"
+    },
+    "OmicsCNGeneWGS.csv": {
+      "bytes": 661789195,
+      "sha256": "31cace66f202adaace306d975b5661c8b77ea82f07d2ed34045eec9c7958fcd6"
+    },
+    "hgnc_complete_set.txt": {
+      "bytes": 17077322,
+      "sha256": "fc4222387a3a348f28f535ceb61155ac4924812ce980af51b7a36c9db09a2165"
+    }
+  }
+}

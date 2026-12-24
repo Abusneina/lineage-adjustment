@@ -1,0 +1,68 @@
+{
+  "parameters": {
+    "n_models": 1206,
+    "thresholds": [
+      0.25,
+      0.4
+    ],
+    "min_group": 10,
+    "max_family": 8,
+    "sex_chromosomes_excluded": true,
+    "bh_q": 0.1
+  },
+  "counts": {
+    "0.25": {
+      "tests": 74,
+      "deleted_genes_tested": 22,
+      "hits_lineage_adjusted": 4,
+      "hits_in_expected_direction": 0,
+      "hits_collateral_to_a_suppressor_band": 0
+    },
+    "0.4": {
+      "tests": 1012,
+      "deleted_genes_tested": 276,
+      "hits_lineage_adjusted": 4,
+      "hits_in_expected_direction": 2,
+      "hits_collateral_to_a_suppressor_band": 0
+    }
+  },
+  "note": "Exploratory pilot. The first pass of this screen was dominated by loss of the Y chromosome in female-derived lines; sex-chromosome genes are excluded here.",
+  "hits": [
+    {
+      "threshold": 0.4,
+      "deleted_gene": "VPS4B",
+      "target": "VPS4A",
+      "n_deleted": 49,
+      "n_intact": 1157,
+      "deleted_band": "18q21.33",
+      "shares_band_with_suppressor": false,
+      "expr_shift_of_deleted_gene": -0.9412,
+      "diff": -0.6018,
+      "p": 0.0,
+      "diff_lineage_adj": -0.5552,
+      "p_lineage_adj": 0.0,
+      "bh_reject": true,
+      "q": 0.0001,
+      "bh_reject_adj": true,
+      "q_lineage_adj": 0.0009
+    },
+    {
+      "threshold": 0.4,
+      "deleted_gene": "KDM4C",
+      "target": "KDM4B",
+      "n_deleted": 33,
+      "n_intact": 1173,
+      "deleted_band": "9p24.1",
+      "shares_band_with_suppressor": false,
+      "expr_shift_of_deleted_gene": -0.8747,
+      "diff": -0.0688,
+      "p": 0.0008,
+      "diff_lineage_adj": -0.0727,
+      "p_lineage_adj": 0.0002,
+      "bh_reject": true,
+      "q": 0.0966,
+      "bh_reject_adj": true,
+      "q_lineage_adj": 0.0629
+    }
+  ]
+}
