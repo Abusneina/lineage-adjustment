@@ -1,0 +1,30 @@
+{
+ "lineage_only_prism": {
+  "n": 279,
+  "median": -0.04191552053166592,
+  "q90": 0.04308345093549943,
+  "max": 0.22336187451165124,
+  "share_above_0.05": 0.08602150537634409
+ },
+ "lineage_only_gdsc": {
+  "n": 690,
+  "median": 0.14620975560006166,
+  "q90": 0.2842888717795999,
+  "max": 0.3952406752755404,
+  "share_above_0.05": 0.8434782608695652
+ },
+ "internal_scan": {
+  "fits": 48267,
+  "max_increment": 0.1176560021638231,
+  "above_0.02": 1009,
+  "above_0.05": 47,
+  "above_0.10": 1,
+  "top25_clearing_margin": 12
+ },
+ "floor": {
+  "median_half_width": 0.012151064315062188,
+  "median_detectable_from": 0.022151064315062186,
+  "survivors_above_floor": 8,
+  "survivors_tested": 9
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "inconclusive_total": 63,
+ "inconclusive_in_family": 60,
+ "underpowered": 46,
+ "flat": 17,
+ "underpowered_in_family": 43,
+ "flat_in_family": 17,
+ "median_models_now": 676.0,
+ "median_models_needed": 3570.0,
+ "needed_under_1000": 4,
+ "needed_under_2000": 16,
+ "needed_over_5000": 18,
+ "scaling_check": {
+  "pairs": 24,
+  "median_ratio_half_n": 1.5944230918599525,
+  "expected_if_inverse_sqrt": 1.4142135623730951
+ },
+ "panel_size": 975
+}

@@ -1,0 +1,66 @@
+{
+ "bootstrap": 1000,
+ "pairs": 482,
+ "levels": {
+  "lineage": {
+   "median_groups": 26.0,
+   "max_groups": 26,
+   "survivors_all": 12,
+   "survivors_family": 10,
+   "of_the_15": 11,
+   "median_increment": -0.00033610018936086616,
+   "median_half_width": 0.008937834823071129,
+   "median_lineage_r2": 0.13909497517719632
+  },
+  "disease_fold50": {
+   "median_groups": 27.0,
+   "max_groups": 27,
+   "survivors_all": 9,
+   "survivors_family": 8,
+   "of_the_15": 8,
+   "median_increment": -0.0004824951539694755,
+   "median_half_width": 0.00844770313174703,
+   "median_lineage_r2": 0.1413926227158735
+  },
+  "disease_fold30": {
+   "median_groups": 34.0,
+   "max_groups": 34,
+   "survivors_all": 11,
+   "survivors_family": 8,
+   "of_the_15": 9,
+   "median_increment": -0.00046162041444897106,
+   "median_half_width": 0.008522427502582808,
+   "median_lineage_r2": 0.1389360106147579
+  },
+  "disease_fold15": {
+   "median_groups": 39.0,
+   "max_groups": 39,
+   "survivors_all": 11,
+   "survivors_family": 8,
+   "of_the_15": 10,
+   "median_increment": -0.0008083825580229576,
+   "median_half_width": 0.008192652975489201,
+   "median_lineage_r2": 0.1428571638410302
+  },
+  "disease_fold5": {
+   "median_groups": 50.0,
+   "max_groups": 51,
+   "survivors_all": 7,
+   "survivors_family": 6,
+   "of_the_15": 6,
+   "median_increment": -0.0011341999206053166,
+   "median_half_width": 0.007770900123538538,
+   "median_lineage_r2": 0.13961113095726535
+  },
+  "disease_nofold": {
+   "median_groups": 64.0,
+   "max_groups": 67,
+   "survivors_all": 7,
+   "survivors_family": 5,
+   "of_the_15": 6,
+   "median_increment": -0.0010839553023948567,
+   "median_half_width": 0.007834012734221773,
+   "median_lineage_r2": 0.13829892215841988
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "bootstrap": 500,
+ "pairs": 482,
+ "median_scan_half_width": 0.009335716453605477,
+ "median_nested_half_width": 0.010980577579066026,
+ "median_widening": 1.1925261550554866,
+ "survivors_scan": 15,
+ "survivors_still": 14,
+ "survivors_lost": [
+  {
+   "drug": "Linsitinib",
+   "target_gene": "IGF1R",
+   "platform": "GDSC1",
+   "scan_increment": 0.03699548836405364,
+   "nested_ci_lo": 0.006681780894941012
+  }
+ ],
+ "family_survivors_scan": 12,
+ "family_survivors_still": 11
+}

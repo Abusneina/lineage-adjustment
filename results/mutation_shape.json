@@ -1,0 +1,71 @@
+{
+ "bootstrap": 2000,
+ "min_group": 15,
+ "models_default_entry": 2395,
+ "hotspot_genes_in_release": 34,
+ "hotspot_gene_list": [
+  "AKT1",
+  "ALK",
+  "AR",
+  "ATM",
+  "BCL2",
+  "BRAF",
+  "BRD4",
+  "CDK4",
+  "CHEK2",
+  "EGFR",
+  "EP300",
+  "ERBB2",
+  "ERBB3",
+  "ERBB4",
+  "ESR1",
+  "EZH2",
+  "FAS",
+  "FGFR1",
+  "FGFR2",
+  "FGFR3",
+  "FLT3",
+  "JAK2",
+  "KDR",
+  "KIT",
+  "MET",
+  "MTOR",
+  "PIK3CB",
+  "PIM1",
+  "RAC1",
+  "RET",
+  "SMARCA4",
+  "TERT",
+  "TGFBR1",
+  "TP53"
+ ],
+ "damaging": {
+  "pairs_considered": 482,
+  "pairs_tested": 22,
+  "no_column": 0,
+  "too_few": 460,
+  "distinct_genes_tested": 9,
+  "claim_family": 0,
+  "verdicts": {
+   "no_association": 22
+  },
+  "family_verdicts": {}
+ },
+ "hotspot": {
+  "pairs_considered": 482,
+  "pairs_tested": 8,
+  "no_column": 334,
+  "too_few": 140,
+  "distinct_genes_tested": 3,
+  "claim_family": 5,
+  "verdicts": {
+   "no_association": 3,
+   "survives": 3,
+   "inconclusive": 2
+  },
+  "family_verdicts": {
+   "survives": 3,
+   "inconclusive": 2
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "bootstrap": 2000,
+ "offset": 1.0,
+ "transform": "log2(relative copy number + 1)",
+ "models_default_entry": 1763,
+ "raw_min": 9.997702961474716e-07,
+ "raw_max": 213.1684326284756,
+ "raw_median": 1.026330013475396,
+ "values_over_50": 21,
+ "pairs": 482,
+ "pairs_tested": 482,
+ "distinct_genes_tested": 172,
+ "claim_family": 76,
+ "verdicts": {
+  "no_association": 403,
+  "inconclusive": 44,
+  "lineage_explained": 27,
+  "survives": 7,
+  "lineage_masked": 1
+ },
+ "family_verdicts": {
+  "inconclusive": 43,
+  "lineage_explained": 27,
+  "survives": 6
+ },
+ "survivors": [
+  {
+   "drug": "CP724714",
+   "target_gene": "ERBB2",
+   "platform": "GDSC1",
+   "n_models": 577,
+   "increment": 0.09628061264500931,
+   "ci_lo": 0.010568757908972826,
+   "max_relative_cn": 66.87198327582833,
+   "scan_verdict": "lineage_masked"
+  },
+  {
+   "drug": "Gefitinib",
+   "target_gene": "EGFR",
+   "platform": "GDSC2",
+   "n_models": 599,
+   "increment": 0.06387552647563688,
+   "ci_lo": 0.012749599927241234,
+   "max_relative_cn": 34.34004441040579,
+   "scan_verdict": "no_association"
+  },
+  {
+   "drug": "Navitoclax",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 602,
+   "increment": 0.06940664101912941,
+   "ci_lo": 0.027474876797231502,
+   "max_relative_cn": 5.178592362801968,
+   "scan_verdict": "survives"
+  },
+  {
+   "drug": "Afatinib",
+   "target_gene": "ERBB2",
+   "platform": "GDSC2",
+   "n_models": 601,
+   "increment": 0.09750961100353495,
+   "ci_lo": 0.017630148550424173,
+   "max_relative_cn": 89.7425330113699,
+   "scan_verdict": "lineage_masked"
+  },
+  {
+   "drug": "Sapitinib",
+   "target_gene": "ERBB2",
+   "platform": "GDSC2",
+   "n_models": 601,
+   "increment": 0.07081709637818401,
+   "ci_lo": 0.027636382077587448,
+   "max_relative_cn": 89.7425330113699,
+   "scan_verdict": "survives"
+  },
+  {
+   "drug": "Venetoclax",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 599,
+   "increment": 0.05597820896609762,
+   "ci_lo": 0.011839552523893435,
+   "max_relative_cn": 5.178592362801968,
+   "scan_verdict": "survives"
+  },
+  {
+   "drug": "ABT737",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 598,
+   "increment": 0.06362833621416297,
+   "ci_lo": 0.01846084114369827,
+   "max_relative_cn": 5.178592362801968,
+   "scan_verdict": "survives"
+  }
+ ]
+}

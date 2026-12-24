@@ -1,0 +1,183 @@
+{
+ "bootstrap": 2000,
+ "floor": 300,
+ "genes_with_chronos": 173,
+ "genes_clearing_floor": 165,
+ "pairs": 482,
+ "pairs_tested": 421,
+ "pairs_below_floor": 61,
+ "survivors_tested": 14,
+ "survivors_corroborated": 8,
+ "masked_tested": 4,
+ "masked_corroborated": 1,
+ "family_tested": 153,
+ "family_corroborated": 11,
+ "all_corroborated": 21,
+ "survivor_detail": [
+  {
+   "drug": "Crizotinib",
+   "target_gene": "ALK",
+   "platform": "GDSC1",
+   "n_models": 189,
+   "scan_increment": 0.13834573136003858,
+   "dep_increment": NaN,
+   "dep_ci_lo": NaN,
+   "dep_ci_hi": NaN,
+   "corroborated": NaN
+  },
+  {
+   "drug": "Linsitinib",
+   "target_gene": "IGF1R",
+   "platform": "GDSC1",
+   "n_models": 504,
+   "scan_increment": 0.03699548836405364,
+   "dep_increment": 0.14059352934003366,
+   "dep_ci_lo": 0.042379358672428535,
+   "dep_ci_hi": 0.25556913707156964,
+   "corroborated": true
+  },
+  {
+   "drug": "PF-00299804",
+   "target_gene": "ERBB2",
+   "platform": "GDSC1",
+   "n_models": 527,
+   "scan_increment": 0.04797908940353246,
+   "dep_increment": 0.04799257749636665,
+   "dep_ci_lo": -0.007693713423683629,
+   "dep_ci_hi": 0.12520626763906587,
+   "corroborated": false
+  },
+  {
+   "drug": "Navitoclax",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 542,
+   "scan_increment": 0.12957056048669213,
+   "dep_increment": 0.06429791280675023,
+   "dep_ci_lo": 0.023945873045008743,
+   "dep_ci_hi": 0.11161473934037881,
+   "corroborated": true
+  },
+  {
+   "drug": "Olaparib",
+   "target_gene": "PARP1",
+   "platform": "GDSC2",
+   "n_models": 542,
+   "scan_increment": 0.04643194759370062,
+   "dep_increment": 0.00029016042138707565,
+   "dep_ci_lo": -0.014206138728054093,
+   "dep_ci_hi": 0.014147767638161692,
+   "corroborated": false
+  },
+  {
+   "drug": "Nutlin-3a (-)",
+   "target_gene": "MDM2",
+   "platform": "GDSC2",
+   "n_models": 543,
+   "scan_increment": 0.1442509346544154,
+   "dep_increment": 0.2168032886399971,
+   "dep_ci_lo": 0.1407141234105235,
+   "dep_ci_hi": 0.3240383559238351,
+   "corroborated": true
+  },
+  {
+   "drug": "Cetuximab",
+   "target_gene": "EGFR",
+   "platform": "GDSC1",
+   "n_models": 487,
+   "scan_increment": 0.06487409519930099,
+   "dep_increment": 0.14527915038209516,
+   "dep_ci_lo": 0.05080590063704003,
+   "dep_ci_hi": 0.2540466430579214,
+   "corroborated": true
+  },
+  {
+   "drug": "Rucaparib",
+   "target_gene": "PARP1",
+   "platform": "GDSC2",
+   "n_models": 532,
+   "scan_increment": 0.044678878842409175,
+   "dep_increment": -0.00026165478273820764,
+   "dep_ci_lo": -0.012801989347309023,
+   "dep_ci_hi": 0.010353694671737189,
+   "corroborated": false
+  },
+  {
+   "drug": "Niraparib",
+   "target_gene": "PARP1",
+   "platform": "GDSC2",
+   "n_models": 512,
+   "scan_increment": 0.055413479071050875,
+   "dep_increment": 0.0009839163900936532,
+   "dep_ci_lo": -0.01860649266379524,
+   "dep_ci_hi": 0.019135763061601585,
+   "corroborated": false
+  },
+  {
+   "drug": "Talazoparib",
+   "target_gene": "PARP1",
+   "platform": "GDSC2",
+   "n_models": 537,
+   "scan_increment": 0.04487238568533558,
+   "dep_increment": 6.553571241929568e-05,
+   "dep_ci_lo": -0.024671694055641194,
+   "dep_ci_hi": 0.022543325737400647,
+   "corroborated": false
+  },
+  {
+   "drug": "BAY AKT1",
+   "target_gene": "AKT3",
+   "platform": "GDSC1",
+   "n_models": 472,
+   "scan_increment": 0.04211919706446421,
+   "dep_increment": -0.0008993777137054071,
+   "dep_ci_lo": -0.018198811748369913,
+   "dep_ci_hi": 0.016635213153283257,
+   "corroborated": false
+  },
+  {
+   "drug": "AZD8931",
+   "target_gene": "ERBB2",
+   "platform": "GDSC1",
+   "n_models": 517,
+   "scan_increment": 0.06519853023468536,
+   "dep_increment": 0.05572250506128995,
+   "dep_ci_lo": 0.01582621937008635,
+   "dep_ci_hi": 0.10170664845637807,
+   "corroborated": true
+  },
+  {
+   "drug": "Sapitinib",
+   "target_gene": "ERBB2",
+   "platform": "GDSC2",
+   "n_models": 541,
+   "scan_increment": 0.07726289062021519,
+   "dep_increment": 0.10877005212779389,
+   "dep_ci_lo": 0.04067932823157912,
+   "dep_ci_hi": 0.1883051710997623,
+   "corroborated": true
+  },
+  {
+   "drug": "Venetoclax",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 539,
+   "scan_increment": 0.1033500019651401,
+   "dep_increment": 0.1426658752130916,
+   "dep_ci_lo": 0.05534435099994227,
+   "dep_ci_hi": 0.2342985324393313,
+   "corroborated": true
+  },
+  {
+   "drug": "ABT737",
+   "target_gene": "BCL2",
+   "platform": "GDSC2",
+   "n_models": 538,
+   "scan_increment": 0.13997689839039185,
+   "dep_increment": 0.10888030985409247,
+   "dep_ci_lo": 0.052962369373323506,
+   "dep_ci_hi": 0.18412251158381832,
+   "corroborated": true
+  }
+ ]
+}
