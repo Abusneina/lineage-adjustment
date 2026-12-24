@@ -10,6 +10,7 @@ ROOT = "/mnt/project-files/paperb/build"
 OUT = f"{ROOT}/out"
 STAMP = os.environ.get("STAMP", "2026-12-24_1415")
 SUPP = "2026-12-24_1130"
+FIGS6 = "2026-12-24_1636"
 
 doc = Document()
 sec = doc.sections[0]
@@ -327,6 +328,160 @@ cr = cap.add_run(
     "Leave-one-lineage-out jackknife: the point marks the increment with "
     "that lineage removed and the line runs to the lower bound of its 95 "
     "percent interval. The dotted line marks the zero margin of 0.01.")
+cr.font.size = Pt(9)
+cap.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+cap.paragraph_format.space_after = Pt(14)
+
+
+# ---------------- Supplementary Note 3 ----------------
+P("Supplementary Note 3. Post hoc checks reported in Section 3.8", bold=True,
+  size=12, space=6)
+P("Nine analyses were run after the registered scan, during revision. None "
+  "changes a classification in Table 1. Two were specified in notes written "
+  "before implementation, and the regularized encoding of item 6 was filed as "
+  "an amendment to the registration (https://osf.io/yqv85) before it was run. "
+  "The result tables named here are in the deposited result set.", space=8)
+for n, t in [
+    ("1. Target annotation.",
+     "Of the 18 claim-bearing compound-target pairs, ChEMBL confirms 14, "
+     "returns no mechanism record for three, and does not confirm ponatinib "
+     "against PDGFRA, which rests on binding data. Venetoclax lists BCL2 as "
+     "its only target, so the selectivity wording of Section 3.4 holds. Three "
+     "pairs of release names are one compound each (AZD8931 and sapitinib, "
+     "PFI-3 and PFI3, AZD6094 and savolitinib), so the 15 surviving pairs "
+     "span 14 compounds. Of the 286 compounds in the scan, 233 carry an "
+     "InChI key and 187 a usable ChEMBL identifier; BAY AKT1 against AKT3 "
+     "carries neither and is also unmatched in the second panel, so neither "
+     "check reaches it."),
+    ("2. Encoding curve.",
+     "Six encoding levels, from the registered lineage encoding to primary "
+     "disease with no fold-back, give 12, 9, 11, 11, 7 and 7 surviving pairs "
+     "on a fresh fold draw (Figure S6). The series is non-monotone, interval "
+     "half widths narrow slightly from 0.0089 to 0.0078, and the lineage-only "
+     "R-squared stays between 0.138 and 0.143, so the finer fits are not "
+     "noisier. Five of the 15 surviving pairs hold at every level, over four "
+     "distinct compounds. Afatinib against ERBB2 also clears the margin at "
+     "every level; it is reported with the masked class and is never folded "
+     "into the surviving count. The fresh fold draw returns 12 survivors at "
+     "the registered encoding against the frozen 15, so differences of one or "
+     "two levels sit inside that variation."),
+    ("3. Power of the inconclusive class.",
+     "Of the 60 inconclusive claims, 43 carry an increment above the zero "
+     "margin with an interval too wide to exclude it and 17 have a point "
+     "estimate at or below it. For the 43 the median model count at which the "
+     "interval would exclude the margin is about 3,570 against a panel of "
+     "975; four pairs would resolve at or below 1,000 models. Refitting 24 "
+     "pairs on half their models widened the interval by a median factor of "
+     "1.59 where exact inverse square root scaling predicts 1.41, so those "
+     "counts are lower bounds (inconclusive_power.parquet)."),
+    ("4. Nested interval.",
+     "Redrawing the fold assignment inside each of 500 bootstrap draws, over "
+     "all 482 pairs, widens the median half width from 0.0093 to 0.0110 and "
+     "leaves 14 of the 15 surviving pairs above the margin; linsitinib "
+     "against IGF1R falls. That is the pair the pooled interval of Table S4 "
+     "also moves, while the two methods differ on rucaparib against PARP1, so "
+     "neither is quoted alone (nested_interval.parquet)."),
+    ("5. Second panel and dependency readout.",
+     "In the primary PRISM Repurposing screen, 292 of 482 pairs matched and "
+     "cleared a floor of 100 shared models: two surviving pairs replicate "
+     "(niraparib and talazoparib against PARP1), four fail, three are "
+     "inconclusive and six are unmatched. A positive control rules out a "
+     "blind test: an internal scan of 48,267 fits in PRISM gives 1,009 "
+     "increments above 0.02, and eight of the nine tested survivors sit above "
+     "their own detection floor of about 0.022. However, lineage alone "
+     "explains a median out-of-fold R-squared of 0.146 in this panel against "
+     "-0.042 in PRISM, so PRISM carries almost no lineage structure to adjust "
+     "for; the probable reason, that it reports each line against its own "
+     "pooled control, is an inference rather than a measurement here. "
+     "Replacing expression with the target's Chronos dependency score over "
+     "1,292 shared models corroborates 8 of the 14 testable surviving pairs; "
+     "crizotinib against ALK falls below the 300-model floor and is reported "
+     "as not tested. All four PARP1 claims are flat, and PARP1 is the only "
+     "claim-bearing target whose expression correlates positively with its "
+     "own dependency score, at 0.11 against -0.07 to -0.44 for the others "
+     "(prism_replication.parquet, prism_power.json, "
+     "dependency_check.parquet, dependency_corr.parquet)."),
+    ("6. Regularized lineage terms.",
+     "Primary disease with no fold-back, an L2 penalty on the lineage block "
+     "alone, and the strength chosen inside each training fold by an inner "
+     "five-fold cross-validation over ten values from 1e-3 to 1e3, leaves 8 "
+     "of 482 pairs and 6 of the 157 claims surviving. No pair selected the "
+     "top of the grid and the median selected strength was 2.15, so the "
+     "design did not collapse toward the coarse encoding. The median interval "
+     "half width rose to 0.0125 against 0.0093 as registered and 0.0078 for "
+     "the unpenalized finer encoding, while the median increment was "
+     "unchanged, so the attrition under a finer encoding is not a "
+     "degrees-of-freedom cost. Forty-eight pairs change class: seven leave "
+     "the surviving class (the four PARP1 claims, linsitinib against IGF1R, "
+     "cetuximab against EGFR and BAY AKT1 against AKT3), crizotinib against "
+     "ALK becomes lineage masked with an increment of 0.114 and a lower bound "
+     "of 0.004, and afatinib against ERBB2 enters it from the masked class "
+     "(regularized_lineage.parquet)."),
+    ("7. Copy number as a claim shape.",
+     "Gene-level relative copy number for the same targets, log transformed "
+     "as log2 of the value plus one with no threshold, returns 6 surviving "
+     "claims of 76 in its own family, which is 7.9 percent against 7.6 "
+     "percent for expression. Four of the seven surviving pairs are also "
+     "expression survivors; afatinib and CP724714 against ERBB2 are masked "
+     "under expression, and gefitinib against EGFR has no marginal "
+     "association. Copy number carries structure the lineage term does not "
+     "reach, since a gene's value is shared along its chromosome arm and "
+     "shifts with ploidy, and it drives expression, so agreement between the "
+     "two shapes is expected rather than confirmatory (cn_shape.parquet)."),
+    ("8. Mutation as a claim shape.",
+     "The two sources are count matrices with no variant classification, so "
+     "treating a non-zero count as mutated, and treating counts of one and "
+     "two alike, are choices of this analysis; the damaging call is the "
+     "release's own. On the damaging flag, 22 of 482 pairs clear a floor of "
+     "15 mutant and 15 wild-type models and none falls in the claim family. "
+     "Hotspot columns exist for only 34 of the 173 targets, which is a "
+     "property of the release: ALK, BCL2, EGFR and ERBB2 have one, while "
+     "PARP1, MDM2, IGF1R, AKT3 and PDGFRA do not. Within that subset three "
+     "BRAF pairs survive, dabrafenib at 0.131, PLX-4720 at 0.074 and a RAF "
+     "tool compound at 0.042, each of which the expression scan classified as "
+     "no association or lineage explained (mutation_shape.parquet)."),
+    ("9. Scoping search.",
+     "Europe PMC was searched on 24 December 2026 with four recorded queries, "
+     "returning 2,016 records screened by title to the 25 most cited, then 2, "
+     "4 and 0 records. No record reports the proportion of marker-response "
+     "claims that change class under lineage adjustment. The nearest "
+     "precedent conditions a panel on each line's general level of drug "
+     "sensitivity (Geeleher et al., 2016), and the landscape analysis of the "
+     "panel fits cancer type as a covariate without reporting what it removes "
+     "(Iorio et al., 2016). Two of the four queries returned fewer than five "
+     "records, so the search establishes that the framing is uncommon rather "
+     "than absent."),
+]:
+    par = doc.add_paragraph()
+    r1 = par.add_run(n + " "); r1.bold = True; r1.font.size = Pt(10.5)
+    r2 = par.add_run(t); r2.font.size = Pt(10.5)
+    par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    par.paragraph_format.space_after = Pt(6)
+    par.paragraph_format.left_indent = Cm(0.5)
+
+P("Deviation from the filed pre-analysis note", bold=True, size=11, space=4)
+P("The note for item 6 required the registered scan's frozen fold "
+  "assignment and named seed 20261224. Two deviations are recorded here. The "
+  "fold assignment had not been stored with the scan output, so it was "
+  "reconstructed by replaying the scan's random stream in the scan's own pair "
+  "order; and the scan itself ran under seed 20261223, while 20261224 is the "
+  "seed of the post hoc analyses. Twenty-seven pairs required matching by "
+  "drug identifier rather than by drug name, since those names carry two "
+  "identifiers each in the release. The reconstruction was verified against "
+  "the stored scan output across all 482 pairs: the reproduced lineage-only "
+  "R-squared matches the stored value exactly and the reproduced increment "
+  "matches to within 6e-09. The verification script is deposited as "
+  "52_verify_folds.py.", space=10)
+
+doc.add_picture(f"{OUT}/{FIGS6}_figureS6.png", width=Cm(14.0))
+doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+cap = doc.add_paragraph()
+cr = cap.add_run(
+    "Figure S6. Surviving claims against the granularity of the lineage "
+    "encoding. Each point is the number of pairs classified as surviving at "
+    "that encoding level, for all 482 pairs and for the 157-claim family, on "
+    "a fresh fold draw. Levels run from the registered one-hot lineage "
+    "encoding to Oncotree primary disease with no fold-back.")
 cr.font.size = Pt(9)
 cap.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
 cap.paragraph_format.space_after = Pt(14)

@@ -79,6 +79,8 @@ goes.
 | `16_hardening.py` | Cytotoxic benchmark, principal-component comparison, planted-signal null, jackknife, receptor-status split |
 | `17_add_vinorelbine.py` | Adds vinorelbine to the cytotoxic benchmark, since release 8.5 has no vincristine |
 | `18_supp_figures.py` | Supplementary Figures S1 to S4 |
+| `26_strategy.py` to `54_regularized_report.py` | The post hoc checks of Section 3.8 and Supplementary Note 3: target annotation audit, encoding curve and Figure S6, power of the inconclusive class, nested interval, PRISM replication with its controls, dependency check, convergence table, copy number and mutation claim shapes, and the regularized lineage analysis |
+| `52_verify_folds.py` | Reconstructs and verifies the registered scan's frozen fold assignment |
 | `20_review_audit.py` | Multiple-testing, marginal-threshold and margin sensitivity, and two-sided equivalence audit |
 
 `20_review_audit.py` reads only the frozen result tables and refits nothing. It
@@ -170,7 +172,8 @@ def main():
             (f"{OUT}/{SUPP}_figureS2.png", "figureS2.png"),
             (f"{OUT}/{SUPP}_figureS3.png", "figureS3.png"),
             (f"{OUT}/{SUPP}_figureS4.png", "figureS4.png"),
-            (f"{OUT}/{STAMP}_figureS5.png", "figureS5.png")]
+            (f"{OUT}/{STAMP}_figureS5.png", "figureS5.png"),
+            (f"{OUT}/2026-12-24_1636_figureS6.png", "figureS6.png")]
     for src, name in figs:
         shutil.copy2(src, f"{PKG}/figures/{name}")
         shutil.copy2(src, f"{PKG}/release/figures/{os.path.basename(src)}")

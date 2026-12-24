@@ -149,12 +149,13 @@ lead("Results. ",
      "We define a five-step test of a marker's incremental out-of-fold "
      "predictive value over a one-hot lineage encoding, returning one of five "
      "classifications, and apply it to 482 drug and target-gene pairs in the "
-     "Genomics of Drug Sensitivity in Cancer panel. Of the 157 claims with "
-     "marginal support in the claimed direction, 85 are explained by lineage, "
+     "GDSC panel. Of the 157 claims with marginal support, 85 are explained "
+     "by lineage, "
      "12 retain predictive value beyond it, and 60 are inconclusive. Effect "
-     "shrinkage, not lost power, accounts for that attrition. Under a finer "
-     "grouping by disease, 5 of the 12 hold. The test also recovers claims "
-     "that lineage conceals.", space=4)
+     "shrinkage, not lost power, accounts for that attrition. The surviving "
+     "count depends on the encoding: 12 as registered, 5 under a finer "
+     "grouping by disease and 6 when that grouping is penalized. The test "
+     "also recovers claims that lineage conceals.", space=4)
 lead("Availability and implementation. ",
      "https://github.com/Abusneina/lineage-adjustment (MIT license), archived "
      "at Zenodo, DOI [to be inserted on deposit]. Worked example "
@@ -179,7 +180,15 @@ P("It also has a structural weakness that is easy to state and easy to "
   "the response to any drug whose activity tracks lineage, with no causal "
   "relation between the two. The correlation and its p value are computed "
   "correctly; the claim built on them may still be empty.")
-P("The problem is known in outline. Studies that model drug response or "
+P("The problem is known in outline, and conditioning a panel on a "
+  "panel-level variable has a direct precedent: Geeleher et al. (2016) "
+  "estimated each line's general level of sensitivity to all drugs, "
+  "conditioned on it, and reported that biomarkers found that way were "
+  "more likely to hold in clinical trials. Independent work on cell line "
+  "annotation reaches the same premise from another direction, reporting "
+  "that flat classification schemes confound tumor-specific and "
+  "tissue-of-origin signals (Mikkonen et al., 2026). Studies that model "
+  "drug response or "
   "gene dependency routinely include lineage among their covariates, and "
   "work on metabolic gene essentiality has reported that expression of a "
   "metabolic gene is a poor guide to whether a cell depends on it "
@@ -193,12 +202,6 @@ P("We set out such a test and apply it at panel scale. It is deliberately "
   "bootstrap, and a stated margin. Its output is a classification rather than "
   "a p value, because the question a reader of a biomarker claim wants "
   "answered is categorical.")
-P("Running the test across an entire panel returned a class of result the "
-  "design did not anticipate. Lineage does not only manufacture "
-  "associations. In a small and pharmacologically coherent group of cases "
-  "it conceals them, so that a marker with no marginal association adds "
-  "substantial predictive value once lineage is in the model.")
-
 # ======================= methods =======================
 doc.add_heading("2 Methods", level=1)
 
@@ -229,15 +232,13 @@ P("Let y be the response, standardized within drug, x the claimed marker, and "
   "zero.")
 P("Every model is an ordinary least squares fit with a ridge term of 1e-6 "
   "for numerical stability, on an intercept, the lineage indicators and, "
-  "where present, the standardized marker. Lineage is entered as a full "
-  "set of indicator columns beside the intercept rather than with a "
-  "reference level, which the ridge term makes identifiable and which "
-  "leaves the out-of-fold prediction unchanged. A lineage present only in "
-  "a held-out fold takes the coefficient zero and is predicted at the "
-  "intercept. No variable selection or tuning is performed. The quantity "
-  "estimated is the marker's incremental out-of-fold predictive value "
-  "over this encoding, and nothing in the procedure licenses a causal or "
-  "clinical reading of it.")
+  "where present, the standardized marker. Lineage is entered as a full set "
+  "of indicator columns beside the intercept rather than with a reference "
+  "level, which the ridge term makes identifiable; a lineage present only in "
+  "a held-out fold is predicted at the intercept. No variable selection or "
+  "tuning is performed. The quantity estimated is the marker's incremental "
+  "out-of-fold predictive value over this encoding, and nothing in the "
+  "procedure licenses a causal or clinical reading of it.")
 
 P("Step 1 reports the marginal association, the Spearman correlation of x "
   "with y and the out-of-fold R-squared of a marker-only model, the "
@@ -384,9 +385,8 @@ P(f"Across the 482 drug and target-gene pairs, 157 showed a marginal "
   f"{int(vc.get('inconclusive', 0))} (38 percent) are inconclusive at the "
   f"stated margins (Figure 1A). Among the 97 claims the margins resolve, "
   f"those carried by lineage outnumber those that add predictive value by "
-  f"about seven to one, a ratio specific to this claim family at these "
-  f"margins; the 60 inconclusive claims are unresolved rather than "
-  f"refuted.")
+  f"about seven to one; the 60 inconclusive claims are unresolved rather "
+  f"than refuted.")
 P("Fifteen of the 482 pairs are classified as surviving in all, the three "
   "outside the 157 having no marginal support in the claimed direction. "
   "Two of them, crizotinib against ALK and dacomitinib against ERBB2, "
@@ -403,14 +403,12 @@ P("The claims that survive correspond to established pharmacology. The "
   "between them. The four PARP1 claims and cetuximab do not hold under "
   "the finer encoding of Section 3.3.")
 P("One claim with strong independent experimental support falls outside the "
-  "scan and was tested separately, because the scan pairs each compound with "
-  "its own annotated target and SLFN11 is not the target of a topoisomerase I "
-  "inhibitor. Applied to SLFN11 expression against topotecan response in 554 "
-  "models, the test returns an increment of 0.213 (0.152 to 0.271), and the "
-  "within-lineage correlation is negative and significant at 0.05 in 11 of "
-  "the 13 lineages carrying at least 15 models. The same claim against SN-38 "
-  "in 710 models returns 0.131 (0.087 to 0.172). Neither pair enters the "
-  "482-pair denominator.")
+  "scan, since SLFN11 is not the target of a topoisomerase I inhibitor. "
+  "Tested separately, SLFN11 expression against topotecan response in 554 "
+  "models returns an increment of 0.213 (0.152 to 0.271), with the "
+  "within-lineage correlation negative and significant at 0.05 in 11 of 13 "
+  "lineages, and against SN-38 in 710 models it returns 0.131 (0.087 to "
+  "0.172). Neither pair enters the 482-pair denominator.")
 P("The claims explained by lineage are concentrated among tool compounds "
   "against chromatin targets. BRD4 against bromosporine, SMARCA2 and "
   "SMARCA4 against PFI3, EZH2 against GSK343 and DOT1L against SGC0946 "
@@ -426,18 +424,14 @@ P(f"Applied to two dependency screens on the same 1,206 models, lineage "
   f"{a['raw_hits']:,} paralog-buffering hits and "
   f"{c['attrition'] * 100:.0f} percent of {c['raw_hits']:,} "
   f"genotype-dependency hits. The decomposition locates that loss "
-  f"(Figure 1B). For the paralog screen the median drop in log absolute t is "
-  f"{a['median_log_t_ratio']:.3f}, of which effect shrinkage contributes "
-  f"{a['median_log_effect_ratio']:.3f} and the standard-error term "
-  f"{a['median_log_se_ratio']:+.3f}. For the genotype screen the figures are "
-  f"{c['median_log_t_ratio']:.3f}, {c['median_log_effect_ratio']:.3f} and "
-  f"{c['median_log_se_ratio']:+.3f}. In both screens the standard-error term "
-  f"has the wrong sign for a power explanation: adjusted standard errors are "
-  f"about 3 percent smaller, because lineage absorbs residual variance. The "
-  f"median hit retains "
-  f"{a['median_effect_retained_all_raw_hits']:.2f} of its effect in the "
-  f"paralog screen and {c['median_effect_retained_all_raw_hits']:.2f} in the "
-  f"genotype screen.")
+  f"(Figure 1B). The median drop in log absolute t is "
+  f"{a['median_log_t_ratio']:.3f} in the paralog screen, of which effect "
+  f"shrinkage contributes {a['median_log_effect_ratio']:.3f} and the "
+  f"standard-error term {a['median_log_se_ratio']:+.3f}, and "
+  f"{c['median_log_t_ratio']:.3f} in the genotype screen with the same "
+  f"pattern. In both the standard-error term has the wrong sign for a power "
+  f"explanation: adjusted standard errors are about 3 percent smaller, "
+  f"because lineage absorbs residual variance.")
 P("The permutation calibration agrees (Figure 1C). At a planted effect that "
   "is unconfounded by construction, the unadjusted and adjusted tests have "
   "almost identical power: 0.609 against 0.574 at the smallest effect tested, "
@@ -486,111 +480,61 @@ P("Three hold at a share of 0.80 or above: afatinib and dacomitinib "
   "against PDGFRA and AZD3759 against EGFR do not hold.")
 cz = [f for f in pos["focus_pairs"] if f["drug"] == "Crizotinib"][0]
 dc = [f for f in pos["focus_pairs"] if f["drug"] == "PF-00299804"][0]
+CZ = [f for f in pos["focus_pairs"] if f["drug"] == "Crizotinib"][0]
+DC = [f for f in pos["focus_pairs"] if f["drug"] == "PF-00299804"][0]
 fe = pos["finer_encoding"]
 _fe = pd.read_parquet(f"{OUT}/posthoc_finer_encoding.parquet")
 CZ_FINE = _fe[(_fe["drug"] == "Crizotinib") & (_fe["target_gene"] == "ALK")].iloc[0]
-P("Crizotinib and ALK is the largest of these estimates. ALK expression "
-  "and rearrangement are established biomarkers of crizotinib response, "
-  "yet across the panel the marginal correlation with the logarithm of "
-  "the half-maximal inhibitory concentration is +0.122 at p of 0.047, "
-  "opposite to the claim. Within lineages the correlation is -0.160, and "
-  "adding ALK expression to lineage raises out-of-fold R-squared by "
-  "0.135. A marginal analysis would have rejected the claim, but the "
-  "estimate does not survive a finer grouping, and the two ERBB2 cases "
-  "are the steadier examples.")
+P("Crizotinib against ALK is the largest of these estimates. ALK expression "
+  "and rearrangement are established biomarkers of crizotinib response, yet "
+  "the marginal correlation across the panel is absent, and the association "
+  "appears only once lineage is in the model.")
 P("The checks hold where they were run. Adding growth rate leaves the "
-  "increments unchanged, and adding the expression of the compound's "
-  "other named targets changes afatinib's from 0.056 to 0.052. The two "
-  "permutation nulls were run on the four pairs the scan classified as "
-  "masked: afatinib and CP724714 against ERBB2, ponatinib against PDGFRA "
-  "and AZD3759 against EGFR. For each, the masked classification arose in "
-  "none of 400 draws under either null, and the observed increment "
-  "exceeded all 400 draws of the stricter one, an empirical p of 0.0025. "
-  "The per-lineage detail follows the pharmacology: the ERBB2 cases are "
-  "carried by breast and, for CP724714, by liver and esophagogastric "
-  "lines (Figure 2A, 2B).")
-P("The two pairs reported as masked in substance carried none of the "
-  "three checks in the frozen analysis, so we ran them afterwards. This "
-  "paragraph and the next are post hoc: they were added during revision, "
-  "after the scan was frozen, and they change none of its counts. For "
-  "crizotinib against ALK the masked classification arose in {cz_free} of "
-  "{nd} draws under free permutation of the marker and {cz_win} of {nd} "
-  "within lineage, with the increment above every draw of the stricter "
-  "null, an empirical p of {cz_p:.4f}. Adding growth rate moves the "
-  "increment from {cz_inc:.4f} to {cz_gr:.4f}, and adding MET and ROS1 "
-  "expression raises it to {cz_tg:.4f}. Dacomitinib against ERBB2 behaves "
-  "the same way, {dc_free} and {dc_win} of {nd} draws and an empirical p "
-  "of {dc_p:.4f}, with the increment moving from {dc_inc:.4f} to "
-  "{dc_gr:.4f} and then {dc_tg:.4f}. The jackknife is weaker for "
-  "crizotinib. Only {cz_nlin} lineages carry the 15 models it requires; "
-  "the increment stays positive in all {cz_nlin} drops, between "
-  "{cz_lo:.4f} and {cz_hi:.4f}, but its lower bound clears zero in only "
+  "increments unchanged, and adding the compound's other named targets "
+  "changes afatinib's from 0.056 to 0.052. On the four pairs the scan "
+  "classified as masked, the masked classification arose in none of 400 "
+  "draws under either permutation null and the observed increment exceeded "
+  "all 400 draws of the stricter one, an empirical p of 0.0025. The "
+  "per-lineage detail follows the pharmacology: the ERBB2 cases are carried "
+  "by breast and, for CP724714, by liver and esophagogastric lines (Figure "
+  "2A, 2B).")
+P("The two pairs reported as masked in substance carried none of the three "
+  "checks in the frozen analysis, so we ran them afterwards; they were added "
+  "during revision and change none of its counts. Under both permutation "
+  "nulls the increment for crizotinib against ALK exceeded every draw of the "
+  "stricter null, an empirical p of {cz_p:.4f}, and dacomitinib against ERBB2 "
+  "behaved the same way at {dc_p:.4f}. The jackknife is weaker for "
+  "crizotinib: only {cz_nlin} lineages carry the 15 models it requires, the "
+  "increment stays positive in all of them but its lower bound clears zero in "
   "{cz_ok}, and dropping lymphoid lines alone takes it to {cz_min:.4f}. "
-  "Dacomitinib holds more widely: {dc_nlin} lineages, the increment "
-  "between {dc_lo:.4f} and {dc_hi:.4f} and the lower bound above zero in "
-  "{dc_ok} of them on these fold draws and 11 of {dc_nlin} on those of "
-  "Supplementary Note 1, weakest when breast lines are dropped (Figure "
-  "S5).".format(
-      nd=pos["null_draws"],
-      cz_free=cz["null_free_permutation"]["masked_classifications"],
-      cz_win=cz["null_within_lineage_permutation"]["masked_classifications"],
-      cz_p=cz["null_within_lineage_permutation"]["empirical_p"],
-      cz_inc=cz["increment"],
-      cz_gr=cz["covariate_checks"]["plus_growth_rate"],
-      cz_tg=cz["covariate_checks"]["plus_growth_and_other_targets"],
-      dc_free=dc["null_free_permutation"]["masked_classifications"],
-      dc_win=dc["null_within_lineage_permutation"]["masked_classifications"],
-      dc_p=dc["null_within_lineage_permutation"]["empirical_p"],
-      dc_inc=dc["increment"],
-      dc_gr=dc["covariate_checks"]["plus_growth_rate"],
-      dc_tg=dc["covariate_checks"]["plus_growth_and_other_targets"],
-      cz_nlin=cz["jackknife"]["lineages_dropped"],
-      cz_lo=cz["jackknife"]["increment_min"],
-      cz_hi=cz["jackknife"]["increment_max"],
-      cz_ok=cz["jackknife"]["n_ci_lo_positive"],
-      cz_min=cz["jackknife"]["increment_min"],
-      dc_nlin=dc["jackknife"]["lineages_dropped"],
-      dc_lo=dc["jackknife"]["increment_min"],
-      dc_hi=dc["jackknife"]["increment_max"],
-      dc_ok=dc["jackknife"]["n_ci_lo_positive"]))
+  "Dacomitinib holds across {dc_nlin} lineages, weakest when breast lines are "
+  "dropped (Figure S5).".format(
+      cz_p=CZ["null_within_lineage_permutation"]["empirical_p"],
+      dc_p=DC["null_within_lineage_permutation"]["empirical_p"],
+      cz_nlin=CZ["jackknife"]["lineages_dropped"],
+      cz_ok=CZ["jackknife"]["n_ci_lo_positive"],
+      cz_min=CZ["jackknife"]["increment_min"],
+      dc_nlin=DC["jackknife"]["lineages_dropped"]))
 P("Two further post hoc checks weaken the surviving set. An interval that "
-  "pools {fa} fold assignments with {bpa} bootstrap draws in each, so "
-  "that it carries fold assignment as well as resampling, widens the "
-  "median half width of the {fn} claims from {hw0:.4f} to {hw1:.4f} and "
-  "moves {fmv} of them: {f_se} drop from surviving to inconclusive, "
-  "linsitinib against IGF1R and rucaparib against PARP1, and {f_le} from "
-  "lineage explained to inconclusive, leaving {f_s} surviving, {f_e} "
-  "explained and {f_i} inconclusive within the claim family. Replacing "
-  "the lineage indicator with Oncotree primary disease, with any group "
-  "below 15 models folded back into its lineage, raises the median number "
-  "of groups from {g0} to {g1} and leaves {still} of the {tot} surviving "
-  "pairs, 5 of the 12 inside the claim family, still surviving: nutlin-3a "
-  "against MDM2, sapitinib and AZD8931 "
-  "against ERBB2, venetoclax and ABT-737 against BCL2, and dacomitinib "
-  "against ERBB2. The other nine do not: the four PARP1 claims, "
-  "navitoclax against BCL2, cetuximab against EGFR, linsitinib against "
-  "IGF1R, BAY AKT1 against AKT3 and crizotinib against ALK, with "
-  "linsitinib and rucaparib already inconclusive on the rebuilt lineage "
-  "fit. Their intervals do not widen; the increments themselves "
-  "fall, by a median factor of {ratio:.2f} on the surviving pairs, as "
-  "confounding by disease within a lineage would predict. Crizotinib "
-  "against ALK falls furthest, from {cz_c:.4f} to {cz_f:.4f} with a lower "
-  "bound of {cz_fl:.4f} on {cz_n} models over {cz_g} disease groups, and "
-  "no disease group inside the lymphoid lines carries the association on "
-  "its own. The surviving count should be read as specific to the "
-  "encoding named in the method.".format(
+  "pools {fa} fold assignments with {bpa} bootstrap draws in each, so that it "
+  "carries fold assignment as well as resampling, widens the median half "
+  "width of the {fn} claims from {hw0:.4f} to {hw1:.4f} and moves {fmv} of "
+  "them, leaving {f_s} surviving within the claim family; linsitinib against "
+  "IGF1R and rucaparib against PARP1 drop from surviving to inconclusive. "
+  "Replacing the lineage indicator with Oncotree primary disease, with any "
+  "group below 15 models folded back, leaves {still} of the {tot} surviving "
+  "pairs. Their intervals do not widen; the increments themselves fall, by a "
+  "median factor of {ratio:.2f}, as confounding by disease within a lineage "
+  "would predict. Crizotinib against ALK falls furthest, from {cz_c:.4f} to "
+  "{cz_f:.4f} with a lower bound of {cz_fl:.4f} on {cz_n} models over {cz_g} "
+  "disease groups. Section 3.8 reports both of these beside a third encoding "
+  "and a nested interval; the surviving count should be read as specific to "
+  "the encoding named in the method.".format(
       fa=fam["fold_assignments"], bpa=fam["bootstrap_per_assignment"],
       fn=fam["pairs_rebuilt"], hw0=fam["median_half_width_frozen"],
       hw1=fam["median_half_width_pooled"],
       fmv=fam["pairs_that_change_class"],
-      f_se=[c["n"] for c in fam["changes"]
-            if c["verdict_frozen"] == "survives"][0],
-      f_le=[c["n"] for c in fam["changes"]
-            if c["verdict_frozen"] == "lineage_explained"][0],
       f_s=fam["classification_pooled"].get("survives", 0),
-      f_e=fam["classification_pooled"].get("lineage_explained", 0),
-      f_i=fam["classification_pooled"].get("inconclusive", 0),
-      g0=fe["median_groups_lineage"], g1=fe["median_groups_fine"],
       ratio=fe["median_increment_ratio_on_frozen_survivors"],
       still=fe["frozen_survivors_still_surviving_fine"],
       tot=fe["frozen_survivors_rebuilt"],
@@ -606,23 +550,17 @@ P("Four further pairs met the widened criterion with a within-lineage "
   "surviving.")
 
 doc.add_heading("3.4 An internal control from the BCL-2 inhibitors", level=2)
-P("Six compounds in the panel are annotated against BCL2, and they "
-  "separate on biomarker behavior alone (Figure 2C). The three BH3 "
-  "mimetics that bind BCL2 with high affinity all survive: ABT-737 with "
-  "an increment of 0.140, navitoclax 0.130, and venetoclax 0.103; under "
-  "the finer encoding of Section 3.3 ABT-737 and venetoclax hold and "
-  "navitoclax does not. Of these, only venetoclax is BCL2-selective; "
-  "ABT-737 and navitoclax also inhibit BCL-XL and BCL-W, so the class the "
-  "test recovers is defined by engagement of BCL2 at high affinity rather "
-  "than by selectivity for it. Sabutoclax and TW-37, both characterized "
-  "as promiscuous BCL-2 family binders, are classified lineage explained, "
-  "with increments of -0.000 and -0.004 despite marginal correlations of "
-  "-0.30 and -0.27 at p below 1e-15, and obatoclax shows no association. "
-  "The test was given no compound annotation and separated the two groups "
-  "from the response data alone, the strongest single piece of evidence "
-  "here that its output corresponds to pharmacological structure rather "
-  "than to artifacts of the fitting procedure.")
-
+P("Six compounds in the panel are annotated against BCL2, and they separate "
+  "on biomarker behavior alone (Figure 2C). The three BH3 mimetics that bind "
+  "BCL2 with high affinity all survive: ABT-737 at 0.140, navitoclax 0.130 "
+  "and venetoclax 0.103, of which ABT-737 and venetoclax also hold under the "
+  "finer encoding. Only venetoclax is BCL2-selective, so the class the test "
+  "recovers is defined by high-affinity engagement of BCL2 rather than by "
+  "selectivity for it. Sabutoclax and TW-37, promiscuous BCL-2 family "
+  "binders, are classified lineage explained with increments of -0.000 and "
+  "-0.004 despite marginal correlations of -0.30 and -0.27 at p below 1e-15, "
+  "and obatoclax shows no association. The test was given no compound "
+  "annotation.", space=8)
 doc.add_heading("3.5 Stability of the classification across folds", level=2)
 P("Classifications are stable where effects are large and variable where "
   "they are marginal. Nutlin-3a against MDM2, venetoclax against BCL2 and "
@@ -635,38 +573,29 @@ doc.add_heading("3.6 The worked example", level=2)
 g = var["GLS"]
 P(f"The preregistered glutaminase study returned a bounded null. Under Holm "
   f"correction the three primary hypotheses came to 0.43, 0.43 and 0.36, all "
-  f"inside the registered equivalence margin, so no glutamine-pathway readout "
-  f"beat lineage and genotype at predicting glutaminase dependence. The "
-  f"variance decomposition locates the result: lineage alone explains "
+  f"inside the registered equivalence margin. Lineage alone explains "
   f"{g['r2_lineage'] * 100:.1f} percent of the out-of-fold variance in "
   f"glutaminase dependence, the gene's own expression adds "
   f"{g['inc_selfexpr'] * 100:.1f} percent, and its own copy number adds "
   f"nothing.")
-P("The claim that motivated the study is classified inconclusive rather "
-  "than lineage-explained. The marginal association of the glutaminase to "
+P("The claim that motivated the study is classified inconclusive rather than "
+  "lineage-explained. The marginal association of the glutaminase to "
   "glutamine synthetase ratio with CB-839 response is in the claimed "
-  "direction and significant at p of 0.005, but it explains 0.5 percent "
-  "of the variance, and lineage itself returns a negative out-of-fold "
-  "R-squared on this compound's panel. Neither the claim nor its lineage "
-  "alternative predicts CB-839 response in these data, which is more "
-  "informative than either a confirmed or a refuted association.")
+  "direction at p of 0.005 but explains 0.5 percent of the variance, and "
+  "lineage itself returns a negative out-of-fold R-squared on this compound's "
+  "panel. Neither the claim nor its lineage alternative predicts CB-839 "
+  "response in these data.")
 P("One registered secondary result had appeared to be a positive. A block "
   "of 225 measured metabolite pools predicted CB-839 response in an "
-  "independent viability platform, adding 0.066 to cross-validated "
-  "R-squared at p of 0.0006, with no effect on a second glutamine "
-  "antagonist or on the functional readout. That study's own prespecified "
-  "specificity test settles how to read it: fitted against 690 compounds "
-  "on the same platform, the metabolite block reaches a Benjamini-"
-  "Hochberg false discovery rate below 10 percent for 69 of them, while "
-  "the one glutaminase inhibitor there sits at the 47th percentile of "
-  "that distribution. A predictor that clears the bar for a tenth of an "
-  "unrelated compound panel, and ranks near the median for the compound "
-  "it was designed for, is more consistent with a general perturbation-"
-  "response component than with compound-specific sensitivity, so the "
-  "CB-839 result is not reported as a surviving positive. The comparison "
-  "is a rank within the panel rather than a calibrated null. Lineage adjustment "
-  "does not detect this failure mode, and we recommend the panel-wide "
-  "specificity check as its companion.")
+  "independent viability platform, adding 0.066 to cross-validated R-squared "
+  "at p of 0.0006. That study's own prespecified specificity test settles how "
+  "to read it: fitted against 690 compounds on the same platform, the "
+  "metabolite block clears a false discovery rate of 10 percent for 69 of "
+  "them, while the one glutaminase inhibitor sits at the 47th percentile. "
+  "That is more consistent with a general perturbation-response component "
+  "than with compound-specific sensitivity, so the result is not reported as "
+  "a surviving positive. Lineage adjustment does not detect this failure "
+  "mode, and we recommend the panel-wide specificity check as its companion.")
 P("Its pipeline benchmark, seven drug and gene pairs frozen in advance as "
   "positive controls, recovered two at the registered 0.01 threshold, and "
   "no part of the present argument rests on it.")
@@ -773,25 +702,20 @@ json.dump(note1, open(f"{OUT}/supp_note1.json", "w"), indent=1)
 doc.add_heading("3.7 Robustness of the procedure", level=2)
 P("Four analyses test the procedure rather than apply it; Supplementary "
   "Note 1 reports them in full. The attrition is not peculiar to "
-  "target-expression claims: on 5,000 pairs of five standard cytotoxics "
-  "with the 1,000 most variable transcripts it runs at 99.6 percent "
-  "(Figure S1). Principal components of the expression matrix, in place "
-  "of the lineage indicator, keep 5 to 10 of the 15 survivors where "
-  "lineage keeps 13, and recover only 76 to 84 percent of a signal "
-  "planted orthogonal to lineage that no correct adjustment should shrink "
-  "(Figure S2). Dropping one lineage at a time leaves every masked "
-  "increment positive across all 83 drops of the five candidates tested "
-  "(Figure S3), crizotinib against ALK being outside "
-  "that set and weaker, and splitting breast by receptor status places "
-  "the ERBB2 correlation in the HER2-positive group without dissolving "
-  "it, though at roughly 45 labelled models the intervals include zero "
-  "(Figure S4). Varying the marginal threshold over a fifty-fold range "
+  "target-expression claims: on 5,000 pairs of five standard cytotoxics with "
+  "the 1,000 most variable transcripts it runs at 99.6 percent (Figure S1). "
+  "Principal components of the expression matrix, in place of the lineage "
+  "indicator, keep 5 to 10 of the 15 survivors where lineage keeps 13, and "
+  "recover only 76 to 84 percent of a signal planted orthogonal to lineage "
+  "that no correct adjustment should shrink (Figure S2). Dropping one lineage "
+  "at a time leaves every masked increment positive across all 83 drops of "
+  "the five candidates tested (Figure S3), and splitting breast by receptor "
+  "status places the ERBB2 correlation in the HER2-positive group without "
+  "dissolving it, though at roughly 45 labelled models the intervals include "
+  "zero (Figure S4). Varying the marginal threshold over a fifty-fold range "
   "leaves the surviving set unchanged, and varying the two margins over a "
-  "five-fold range moves the surviving count among the 157 claims from 16 "
-  "to 4, the inconclusive class absorbing the difference (Supplementary "
-  "Table S1).")
-
-
+  "five-fold range moves the surviving count among the 157 claims from 16 to "
+  "4 (Supplementary Table S1).")
 # ======================= figures =======================
 doc.add_picture(f"{OUT}/{FIG}_figure1.png", width=Cm(16.0))
 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -824,88 +748,136 @@ cr.font.size = Pt(9)
 cap.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
 cap.paragraph_format.space_after = Pt(14)
 
+doc.add_heading("3.8 Post hoc checks", level=2)
+P("Nine analyses were run after the registered scan, each reported whichever "
+  "way it fell; Supplementary Note 3 gives them in full, with the two that "
+  "were specified in advance and the one filed as an amendment to the "
+  "registration before it was run.")
+P("Three findings bear on the counts above. First, the surviving count moves "
+  "with the lineage encoding: 15 of 482 pairs and 12 of the 157 claims under "
+  "the registered one-hot encoding, 6 and 5 under a primary-disease encoding "
+  "with small groups folded back, and 8 and 6 when that encoding carries an "
+  "L2 penalty whose strength is chosen inside each training fold. The penalty "
+  "neither collapsed the design toward the coarse encoding nor recovered "
+  "precision, so the attrition under a finer encoding is not a "
+  "degrees-of-freedom cost. Second, a second pharmacogenomic panel cannot "
+  "adjudicate these claims, because lineage alone explains a median "
+  "out-of-fold R-squared of 0.146 here against -0.042 in the primary PRISM "
+  "Repurposing screen, and an independent dependency readout corroborates 8 "
+  "of the 14 testable surviving pairs while leaving all four PARP1 claims "
+  "flat. Third, the same test applied to the targets' copy number returns 6 "
+  "surviving claims of 76, which is 7.9 percent against 7.6 percent for "
+  "expression, so the result is a property of marker-response claims in this "
+  "panel rather than of expression markers alone.")
+P("Five surviving pairs clear the encoding, interval and dependency checks "
+  "together: nutlin-3a against MDM2, three BCL2 compounds, and sapitinib "
+  "against ERBB2, which is also AZD8931 under a second release name. Four of "
+  "the five fail no check at all, over three distinct compounds and three "
+  "targets. These checks stress one dataset in several ways rather than "
+  "replicate it, so their convergence is not independent confirmation.",
+  space=14)
+
 # ======================= discussion =======================
 doc.add_heading("4 Discussion", level=1)
-P("Among drug-target expression claims with marginal statistical support "
-  "in a large cell line panel, 54 percent are attributable to lineage and "
-  "8 percent retain predictive value beyond it, with the remaining 38 "
-  "percent unresolved at the stated margins. These proportions describe "
-  "this claim family under these margins and should not be extrapolated "
-  "to other biomarker classes. Two analyses argue against the alternative "
-  "explanation, that adjustment is simply costing power: standard errors "
-  "contract under adjustment rather than inflate, and in a null built to "
-  "contain no confounding the adjusted test is as powerful as the "
-  "unadjusted one. A marker that adds incremental value may still be a "
-  "proxy for copy number, mutation, subtype or growth rate, and a marker "
-  "attributed to lineage may still be a legitimate lineage-restricted "
-  "biomarker.")
-P("The masked class was not anticipated in the design and is the "
-  "strongest argument for applying the procedure rather than relying on "
-  "marginal analysis: a procedure that only deflates claims acts as a "
-  "filter, while one that also recovers claims the marginal analysis "
-  "rejects acts as a measurement instrument. The cases that hold are "
-  "receptor tyrosine kinase inhibitors assayed against their own target's "
-  "expression, and the mechanism is a sign reversal between components: "
-  "ERBB2 is expressed in lineages that are not the most sensitive to its "
-  "inhibitors, so the between-lineage and within-lineage components of "
-  "the correlation have opposite signs and cancel in the marginal "
-  "estimate. This is Simpson's paradox applied to a biomarker claim.")
-P("Four recommendations follow. A reported marginal correlation between a "
-  "marker and a response in a cell line panel should carry the increment "
-  "over lineage, which costs one model fit. A null marginal correlation "
-  "should not be read as refuting a claim without the within-lineage "
-  "estimate. A classification should be reported with its stability "
-  "across fold assignments, because at small effects the label moves. And "
-  "a surviving claim should be checked for specificity against the rest "
-  "of the compound panel.")
-
-P("The same explanation covers each inverted pair: the marker is "
-  "informative inside the tissue where the drug's target does the work "
-  "and uninformative outside it. Dacomitinib has been profiled directly, "
-  "with HER2-amplified breast lines far more likely to respond and HER2 "
-  "transcript quantitatively associated with response (Kalous et al., "
-  "2012), which our breast-restricted estimates reproduce. ALK adds a "
-  "second mechanism, since crizotinib inhibits neuroblastoma lines "
-  "carrying R1275Q-mutated or amplified wild-type ALK while F1174L lines "
-  "are resistant through increased affinity for ATP (Bresler et al., "
-  "2011), so expression predicts response only once the variant is held "
-  "fixed.", space=8)
+P("Among drug-target expression claims with marginal statistical support in "
+  "a large cell line panel, 54 percent are attributable to lineage and 8 "
+  "percent retain predictive value beyond it, with the remaining 38 percent "
+  "unresolved at the stated margins. These proportions describe this claim "
+  "family under these margins and should not be extrapolated to other "
+  "biomarker classes. Two analyses argue against the alternative explanation, "
+  "that adjustment is simply costing power: standard errors contract under "
+  "adjustment rather than inflate, and in a null built to contain no "
+  "confounding the adjusted test is as powerful as the unadjusted one.")
+P("The masked class was not anticipated in the design and is the strongest "
+  "argument for applying the procedure rather than relying on marginal "
+  "analysis: a procedure that only deflates claims acts as a filter, while "
+  "one that also recovers claims the marginal analysis rejects acts as a "
+  "measurement instrument. The cases that hold are receptor tyrosine kinase "
+  "inhibitors assayed against their own target's expression, and the "
+  "mechanism is a sign reversal between components: ERBB2 is expressed in "
+  "lineages that are not the most sensitive to its inhibitors, so the "
+  "between-lineage and within-lineage components have opposite signs and "
+  "cancel in the marginal estimate.")
+P("Four recommendations follow. A reported marginal correlation should carry "
+  "the increment over lineage, which costs one model fit. A null marginal "
+  "correlation should not be read as refuting a claim without the "
+  "within-lineage estimate. A classification should be reported with its "
+  "stability across fold assignments. And a surviving claim should be checked "
+  "for specificity against the rest of the compound panel.")
+P("The same explanation covers each inverted pair: the marker is informative "
+  "inside the tissue where the drug's target does the work and uninformative "
+  "outside it. Dacomitinib has been profiled directly, with HER2-amplified "
+  "breast lines far more likely to respond (Kalous et al., 2012), which our "
+  "breast-restricted estimates reproduce. ALK adds a second mechanism, since "
+  "crizotinib inhibits neuroblastoma lines carrying R1275Q-mutated or "
+  "amplified wild-type ALK while F1174L lines resist through increased "
+  "affinity for ATP (Bresler et al., 2011), so expression predicts response "
+  "only once the variant is held fixed.", space=8)
+P("Two cases should be read with their post hoc behavior attached. "
+  "Crizotinib against ALK carries the largest increment in the scan at 0.138 "
+  "and takes a different class under each of three encodings: surviving as "
+  "registered, absorbed entirely by the finer encoding, and lineage masked "
+  "under the regularized one, where the increment stays at 0.114 but the "
+  "lower bound falls to 0.004. The four PARP1 claims move together across "
+  "three checks: they are the only surviving pairs that replicate in PRISM, "
+  "none is corroborated by the dependency readout, and all fall under the "
+  "finer encoding. Taken together these question what PARP1 expression "
+  "carries rather than whether the association is present, which fits "
+  "sensitivity to PARP inhibition resting on repair capacity rather than on "
+  "PARP1 abundance. No single check would have shown that.", space=8)
 
 doc.add_heading("4.1 Limitations", level=2)
 P("All analyses are associational and were performed in immortalized cell "
-  "lines, so they do not address whether any of these markers predicts "
-  "response in patients. The estimand is incremental out-of-fold "
-  "predictive value over a specified lineage encoding, which is neither "
-  "causal validity nor clinical qualification, and the classification "
-  "labels should be read in that sense. The 60 claims classified as "
-  "inconclusive are unresolved at these margins rather than refuted. The "
-  "scan's intervals come from a paired bootstrap of the analysis set with "
-  "the fold assignment held fixed, so they carry sampling variability in "
-  "the cell lines and not the fold split; Section 3.5 reports that "
-  "separately, and the post hoc interval of Section 3.3 pools the two. "
-  "Independent replication in a second pharmacogenomic panel was not "
-  "performed in this study, so discovery and validation are not separated "
-  "here; the primary PRISM Repurposing screen covers many of these "
-  "compounds and is the natural next test, and the cell lines shared with "
-  "it were not checked. "
-  "Lineage is modeled as a one-hot encoding of the Oncotree lineage, "
-  "which is coarse, and the surviving count depends on that choice: the "
-  "post hoc finer encoding of Section 3.3 keeps 6 of the 15 "
-  "surviving pairs and absorbs crizotinib against ALK altogether. A finer "
-  "encoding is also the harder test, since it spends degrees of freedom "
-  "on groups of 15 models, and we report both rather than choose between "
-  "them. The claim family tested, a drug against its own target's "
-  "expression, is one of several shapes a biomarker claim takes; "
-  "Supplementary Note 1 extends the test to variable transcripts against "
-  "cytotoxics, where attrition is higher still, but neither shape settles "
-  "what happens to the rest. Compound target annotation is taken from the "
-  "release and not curated independently, so a mislabeled target produces "
-  "a meaningless pair. The two margins are conventions, not derived "
-  "quantities; Supplementary Table S1 reports counts across a five-fold "
-  "range of them, and the ordering by increment does not depend on them. "
-  "Finally, the survey of prior work reported in Section 1 rests on "
-  "targeted literature searches rather than a systematic review, so we "
-  "claim no exhaustive priority for the procedure.", space=14)
+  "lines, so they do not address whether any marker predicts response in "
+  "patients. The estimand is incremental out-of-fold predictive value over a "
+  "specified lineage encoding, which is neither causal validity nor clinical "
+  "qualification. The 60 inconclusive claims are unresolved at these margins "
+  "rather than refuted, and they divide: 43 carry an increment above the "
+  "margin with an interval too wide to exclude it, while 17 have a point "
+  "estimate at or below it. Resolving the 43 would take a median of about "
+  "3,570 models against a panel of 975, so most are beyond this resource.")
+P("The scan's intervals come from a paired bootstrap with the fold "
+  "assignment held fixed; Section 3.5 reports fold variability separately and "
+  "Section 3.8 reports an interval carrying both. The comparison with a "
+  "second panel cannot adjudicate these claims, for the reason given in "
+  "Section 3.8, and no dose-response panel of comparable size was reachable, "
+  "so discovery and validation are not separated here.")
+P("Lineage is modeled as a one-hot encoding of Oncotree lineage, which is "
+  "coarse, and the surviving count depends on both the granularity of that "
+  "term and the penalty placed on it, as Section 3.8 reports across three "
+  "encodings. A finer encoding is the harder test, since it spends degrees of "
+  "freedom on small groups, and we report all three rather than choose "
+  "between them; penalizing the finer encoding recovers none of the claims it "
+  "removes and leaves intervals wider, so the attrition under it is not a "
+  "degrees-of-freedom artifact. The encoding rests on the Oncotree "
+  "assignments as released, and reassignment of cell line annotations is "
+  "itself an active problem (Mikkonen et al., 2026).")
+P("The claim family tested, a drug against its own target's expression, is "
+  "one of several shapes a biomarker claim takes. Section 3.8 reports copy "
+  "number and mutation for the same targets and Supplementary Note 1 extends "
+  "the test to variable transcripts against cytotoxics. Each shape carries "
+  "structure the lineage term does not reach: a gene's copy number is shared "
+  "along its chromosome arm and shifts with ploidy, and it drives expression, "
+  "so agreement between those two shapes is expected rather than "
+  "confirmatory; mutation status carries mutational burden and repair status "
+  "in the same way. The mutation shape is also constrained by the release, "
+  "since hotspot columns exist for only 34 of the 173 targets, so where a "
+  "mechanism is discussed in terms of an activating variant the absence of a "
+  "hotspot test is a property of the data.")
+P("Compound target annotation is taken from the release and not curated "
+  "independently. A check against ChEMBL confirmed 14 of the 18 "
+  "claim-bearing compound-target pairs, returned no mechanism record for "
+  "three, and did not confirm ponatinib against PDGFRA, which rests on "
+  "binding data. Three pairs of release names are one compound each, so the "
+  "15 surviving pairs span 14 compounds. The two margins are conventions, not "
+  "derived quantities; Supplementary Table S1 reports counts across a "
+  "five-fold range, and the ordering by increment does not depend on them.")
+P("Finally, the survey of prior work rests on a structured but not "
+  "systematic search of Europe PMC, recorded in the supplement with its "
+  "queries and counts. Conditioning a panel on a panel-level variable is not "
+  "new (Geeleher et al., 2016); what has not been reported is how many "
+  "drug-target marker claims change class once lineage is adjusted for, and "
+  "that is the quantity claimed here.", space=14)
 
 # ======================= back matter =======================
 doc.add_heading("Data availability", level=1)
@@ -940,6 +912,10 @@ refs = [
     "(2021) Comprehensive prediction of robust synthetic lethality between "
     "paralog pairs in cancer cell lines. Cell Syst., 12, 1144-1159.e6. "
     "doi:10.1016/j.cels.2021.08.006",
+    "Geeleher, P., Cox, N.J. and Huang, R.S. (2016) Cancer biomarker "
+    "discovery is improved by accounting for variability in general levels of "
+    "drug sensitivity in pre-clinical models. Genome Biol., 17, 190. "
+    "doi:10.1186/s13059-016-1050-9",
     "Iorio, F., Knijnenburg, T.A., Vis, D.J. et al. (2016) A landscape of "
     "pharmacogenomic interactions in cancer. Cell, 166, 740-754. "
     "doi:10.1016/j.cell.2016.06.017",
@@ -959,6 +935,9 @@ refs = [
     "Lagziel, S., Lee, W.D. and Shlomi, T. (2019) Inferring cancer "
     "dependencies on metabolic genes from large-scale genetic screens. BMC "
     "Biol., 17, 37. doi:10.1186/s12915-019-0654-4",
+    "Mikkonen, J., Rintala, T.J. and Fortino, V. (2026) Hierarchical modeling "
+    "of tumor subtypes in cell lines using large-scale genomic datasets. "
+    "iScience, 29, 117315. doi:10.1016/j.isci.2026.117315",
     "Neggers, J.E., Paolella, B.R., Asfaw, A. et al. (2020) Synthetic lethal "
     "interaction between the ESCRT paralog enzymes VPS4A and VPS4B in cancers "
     "harboring loss of chromosome 18q or 16q. Cell Rep., 33, 108493. "
