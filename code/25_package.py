@@ -15,15 +15,22 @@ OUT = f"{ROOT}/out"
 DEST = "/mnt/project-files/paperb/out"
 PKG = f"{DEST}/pkg"
 STAMP = os.environ["STAMP"]
-SUPP = "2026-12-24_1130"
-FIG = "2026-12-23_2130"
+SUPP = os.environ.get("FIGSTAMP", STAMP)
+FIG = os.environ.get("FIGSTAMP", STAMP)
 
 # The record of review points is internal and is delivered outside the zip.
 DOCS = ["Lineage_adjustment_manuscript", "Supplementary_data",
-        "Cover_letter_Bioinformatics", "Submission_checklist"]
+        "Gene_Reports_highlights",
+        "Cover_letter_Gene_Reports", "Submission_checklist"]
+
+# 14_cover_letter.py is never packaged: it carries the author's telephone
+# number and reads the signature image, and it is excluded from the public
+# deposit for the same reason. Do not remove this exclusion.
+EXCLUDE_FROM_RELEASE = {"14_cover_letter.py"}
 
 CODE = sorted(f for f in os.listdir(f"{ROOT}/code")
-              if re.match(r"^\d\d[a-z]?_.*\.py$", f))
+              if re.match(r"^\d\d[a-z]?_.*\.py$", f)
+              and f not in EXCLUDE_FROM_RELEASE)
 
 README = """# Lineage adjustment for transcript-level biomarker claims
 
@@ -78,8 +85,9 @@ goes.
 | `12_paper_figures.py` | Manuscript Figures 1 and 2 |
 | `16_hardening.py` | Cytotoxic benchmark, principal-component comparison, planted-signal null, jackknife, receptor-status split |
 | `17_add_vinorelbine.py` | Adds vinorelbine to the cytotoxic benchmark, since release 8.5 has no vincristine |
-| `18_supp_figures.py` | Supplementary Figures S1 to S4 |
-| `26_strategy.py` to `54_regularized_report.py` | The post hoc checks of Section 3.8 and Supplementary Note 3: target annotation audit, encoding curve and Figure S6, power of the inconclusive class, nested interval, PRISM replication with its controls, dependency check, convergence table, copy number and mutation claim shapes, and the regularized lineage analysis |
+| `18_supp_figures.py` | Supplementary Figures S2 to S5 |
+| `26_strategy.py` to `56_figure3.py` | The post hoc checks of Section 3.8 and Supplementary Note 3: target annotation audit, encoding curve and Figure 3, power of the inconclusive class, nested interval, PRISM replication with its controls, dependency check, convergence table, copy number and mutation claim shapes, and the regularized lineage analysis |
+| `59_final_text.py` | Final wording of the manuscript and supplement, read by `13_manuscript.py` and `19_supplementary.py` |
 | `52_verify_folds.py` | Reconstructs and verifies the registered scan's frozen fold assignment |
 | `20_review_audit.py` | Multiple-testing, marginal-threshold and margin sensitivity, and two-sided equivalence audit |
 
@@ -95,14 +103,14 @@ them, and none of them changes the frozen scan, whose counts stand as
 deposited. They use the
 same folds, ridge term, margins and bootstrap as the primary analysis, under
 seed 20261224, and they read the release files rather than the frozen tables.
-Supplementary Note 2 of the paper reports them.
+Supplementary Note 1 of the paper reports them.
 
 | Script | What it does |
 | --- | --- |
 | `21_posthoc.py` | Reproduction check across all 482 pairs; both permutation nulls, covariate checks, leave-one-lineage-out jackknife and a combined fold and sampling interval for crizotinib against ALK and dacomitinib against ERBB2; a finer lineage encoding applied to every pair |
 | `22_family_interval.py` | An interval pooling 15 fold assignments with 600 bootstrap draws in each, across the 157 claims with marginal support |
 | `23_review_record.py` | Builds the point-by-point record of the review |
-| `24_posthoc_figure.py` | Supplementary Figure S5 |
+| `24_posthoc_figure.py` | Supplementary Figure S1 |
 
 `21_posthoc.py` and `24_posthoc_figure.py` read a cut of the expression matrix
 holding the target genes only, built from
@@ -132,12 +140,12 @@ holding the target genes only, built from
 | `posthoc_results.json` | Reproduction check, both nulls, covariate checks, jackknife, combined interval and the finer-encoding summary |
 | `posthoc_reproduction.parquet` | Deposited against rebuilt estimates for all 482 pairs |
 | `posthoc_finer_encoding.parquet` | Every pair under the lineage encoding and under Oncotree primary disease |
-| `posthoc_per_lineage.parquet` | Within-lineage correlations for the two pairs reported as masked in substance |
+| `posthoc_per_lineage.parquet` | Within-lineage correlations for the two pairs meeting both the surviving and the masked condition |
 | `family_interval.json`, `family_interval.parquet` | The pooled fold and sampling interval across the claim family |
 
 ## Preregistration
 
-The worked example is preregistered at <https://osf.io/yqv85>
+The glutaminase study is preregistered at <https://osf.io/yqv85>
 (DOI 10.17605/OSF.IO/YQV85), with its dated amendment record and its
 declaration of prior exposure.
 
@@ -172,8 +180,8 @@ def main():
             (f"{OUT}/{SUPP}_figureS2.png", "figureS2.png"),
             (f"{OUT}/{SUPP}_figureS3.png", "figureS3.png"),
             (f"{OUT}/{SUPP}_figureS4.png", "figureS4.png"),
-            (f"{OUT}/{STAMP}_figureS5.png", "figureS5.png"),
-            (f"{OUT}/2026-12-24_1636_figureS6.png", "figureS6.png")]
+            (f"{OUT}/{SUPP}_figureS5.png", "figureS5.png"),
+            (f"{OUT}/{STAMP}_figure3.png", "figure3.png")]
     for src, name in figs:
         shutil.copy2(src, f"{PKG}/figures/{name}")
         shutil.copy2(src, f"{PKG}/release/figures/{os.path.basename(src)}")
@@ -193,7 +201,7 @@ def main():
     open(f"{PKG}/release/README.md", "w").write(README)
     open(f"{PKG}/release/LICENSE", "w").write(license_text)
 
-    zip_path = f"{DEST}/{STAMP}_Bioinformatics_submission_package.zip"
+    zip_path = f"{DEST}/{STAMP}_Gene_Reports_submission_package.zip"
     if os.path.exists(zip_path):
         os.remove(zip_path)
     subprocess.run(["zip", "-q", "-r", zip_path, "pkg"], cwd=DEST, check=True)

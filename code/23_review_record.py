@@ -82,7 +82,7 @@ table([
      "condition, so a masked pair whose lower bound clears the survival "
      "margin is labeled as surviving. Table 1 now states the order of "
      "evaluation, Section 3.1 names the two pairs this affects, and Section "
-     "3.3 reports them as masked in substance."),
+     "3.3 reports them as meeting both the surviving and the masked condition."),
     ("2", "Abstract and Section 3.1 give 12 survivors, Section 3.6 gives 15. "
           "Regenerate the table and reconcile every count.",
      FIXED,
@@ -142,7 +142,7 @@ table([
      "Supplementary Table S1 also reports thresholds of 0.05, 0.01, 0.001 "
      "and 1e-4, with the classification rule reapplied at each, giving 12, "
      "12, 12 and 11 surviving claims."),
-    ("10", "Permutation nulls for the pairs reported as masked in substance, "
+    ("10", "Permutation nulls for the pairs meeting both the surviving and the masked condition, "
            "which the frozen run covered only for the four pairs the scan "
            "classified as masked.",
      NOW,
